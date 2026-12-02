@@ -113,21 +113,21 @@ export default function PcpJourneySection() {
             <style>{`
                 .journey-timeline-scroll {
                     scrollbar-width: thin;
-                    scrollbar-color: #d8b4fe #faf5ff;
+                    scrollbar-color: #cbd5e1 transparent;
                 }
                 .journey-timeline-scroll::-webkit-scrollbar {
                     width: 4px;
                 }
                 .journey-timeline-scroll::-webkit-scrollbar-track {
-                    background: #faf5ff;
+                    background: transparent;
                     border-radius: 9999px;
                 }
                 .journey-timeline-scroll::-webkit-scrollbar-thumb {
-                    background: #d8b4fe;
+                    background: #cbd5e1;
                     border-radius: 9999px;
                 }
                 .journey-timeline-scroll::-webkit-scrollbar-thumb:hover {
-                    background: #c084fc;
+                    background: #94a3b8;
                 }
             `}</style>
 

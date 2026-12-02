@@ -1,6 +1,6 @@
 // @ts-nocheck
 import React, { useState, useEffect, useRef } from 'react';
-import { Star, MessageSquare, ExternalLink, Quote, CheckCircle2, MapPin } from 'lucide-react';
+import { Star, MessageSquare, ExternalLink, Quote, CheckCircle2, MapPin, Check } from 'lucide-react';
 
 export default function PcpReviewsSection({ initialData = null }) {
     const [profile, setProfile] = useState(() => {
@@ -251,28 +251,28 @@ export default function PcpReviewsSection({ initialData = null }) {
         return (
             <div 
                 key={uniqueKey}
-                className="flex flex-col justify-between p-3 sm:p-3.5 rounded-xl bg-white border border-purple-200/80 shadow-[0_4px_14px_-4px_rgba(59,17,101,0.05)] hover:shadow-md hover:border-[#6947d1]/60 transition-all duration-300 mb-2.5 select-none group/card"
+                className="flex flex-col justify-between p-2.5 sm:p-3 rounded-xl bg-white border border-purple-200/80 shadow-[0_4px_14px_-4px_rgba(59,17,101,0.05)] hover:shadow-md hover:border-[#6947d1]/60 transition-all duration-300 mb-2 select-none group/card"
             >
                 <div>
                     {/* Header: Reviewer Meta & Google Stars */}
-                    <div className="flex items-center justify-between gap-2 mb-2">
+                    <div className="flex items-center justify-between gap-1.5 mb-1.5">
                         <div className="flex items-center gap-2 min-w-0">
                             {photoUrl ? (
                                 <img 
                                     src={photoUrl} 
                                     alt={displayName}
-                                    width="32"
-                                    height="32"
+                                    width="28"
+                                    height="28"
                                     loading="lazy"
                                     decoding="async"
                                     referrerPolicy="no-referrer"
-                                    className="w-8 h-8 rounded-full object-cover border border-purple-200 shrink-0 shadow-2xs"
+                                    className="w-7 h-7 rounded-full object-cover border border-purple-200 shrink-0 shadow-2xs"
                                     onError={(e) => {
                                         e.currentTarget.src = `https://ui-avatars.com/api/?name=${encodeURIComponent(displayName)}&background=3b1165&color=fff`;
                                     }}
                                 />
                             ) : (
-                                <div className="w-8 h-8 rounded-full bg-purple-100 text-[#3b1165] font-bold flex items-center justify-center text-xs shrink-0 border border-purple-200">
+                                <div className="w-7 h-7 rounded-full bg-purple-100 text-[#3b1165] font-bold flex items-center justify-center text-xs shrink-0 border border-purple-200">
                                     {(displayName || 'P')[0]?.toUpperCase()}
                                 </div>
                             )}
@@ -295,7 +295,7 @@ export default function PcpReviewsSection({ initialData = null }) {
                     </div>
 
                     {/* Review Text */}
-                    <p className="text-[11.5px] text-slate-700 leading-relaxed font-normal mb-2 line-clamp-3 group-hover/card:line-clamp-none transition-all">
+                    <p className="text-[11.5px] text-slate-700 leading-relaxed font-normal mb-1.5 line-clamp-3 group-hover/card:line-clamp-none transition-all">
                         {review.comment || 'PCP Sikar is the most disciplined coaching with continuous faculty doubt support.'}
                     </p>
                 </div>
@@ -335,9 +335,20 @@ export default function PcpReviewsSection({ initialData = null }) {
     return (
         <section 
             id="reviews" 
-            className="relative z-10 py-6 sm:py-7 lg:py-8 bg-[#faf7fe] text-slate-900 overflow-hidden border-b border-purple-100/90 font-sans"
+            className="relative z-10 pt-4 sm:pt-5 lg:pt-5 pb-1 sm:pb-1.5 lg:pb-2 bg-gradient-to-b from-[#250645] via-[#2e0854] to-[#1c0333] text-slate-900 overflow-hidden font-sans shadow-[inset_0_1px_0_0_rgba(255,255,255,0.08)]"
             style={{ contentVisibility: 'visible', contain: 'none' }}
         >
+            {/* Ambient Lighting: Russian Purple on Left/Center */}
+            <div className="absolute top-0 left-10 w-[500px] h-[350px] bg-purple-600/20 rounded-full blur-3xl pointer-events-none" />
+            <div className="absolute bottom-0 left-1/4 w-[400px] h-[300px] bg-[#5b40cf]/15 rounded-full blur-3xl pointer-events-none" />
+
+            {/* Right Side Subtle Brand Accent: Soft Warm Amber Glow (Toned down & kept strictly to the far edge) */}
+            <div className="absolute top-1/2 -right-28 -translate-y-1/2 w-[350px] sm:w-[450px] h-[450px] bg-gradient-to-l from-amber-400/15 via-amber-500/8 to-transparent rounded-full blur-[90px] pointer-events-none" />
+            <div className="absolute -top-16 -right-20 w-[300px] h-[300px] bg-amber-400/12 rounded-full blur-[80px] pointer-events-none" />
+            <div className="absolute -bottom-16 -right-20 w-[300px] h-[300px] bg-amber-500/10 rounded-full blur-[80px] pointer-events-none" />
+            
+            {/* Very narrow far-right edge subtle ambient tint */}
+            <div className="absolute inset-y-0 right-0 w-[14%] sm:w-[12%] bg-gradient-to-l from-amber-400/10 to-transparent pointer-events-none" />
             {/* Smooth Marquee CSS Animations for 5 Vertical Columns */}
             <style>{`
                 @keyframes marqueeScrollUp {
@@ -368,31 +379,14 @@ export default function PcpReviewsSection({ initialData = null }) {
                 }
             `}</style>
 
-            {/* Ambient Purple Theme Glows */}
-            <div className="absolute inset-0 pointer-events-none overflow-hidden" aria-hidden="true">
-                <div className="absolute top-1/4 right-1/4 w-[500px] h-[350px] bg-purple-200/25 rounded-full blur-[120px]" />
-                <div className="absolute bottom-10 left-10 w-[450px] h-[300px] bg-purple-100/35 rounded-full blur-[110px]" />
-            </div>
-
-            <div className="relative z-10 w-full max-w-[1520px] mx-auto px-3 sm:px-5 md:px-6 lg:px-8">
+            <div className="relative z-10 w-full max-w-[1520px] mx-auto px-4 sm:px-6 lg:px-8">
                 
-                {/* 1. Header UI: Compact Google Verified Institutional Banner */}
-                <div className="reveal-scroll rounded-2xl sm:rounded-3xl bg-white border border-purple-200/90 shadow-[0_8px_30px_-12px_rgba(46,8,84,0.06)] p-3.5 sm:p-4.5 lg:p-5 mb-3.5 sm:mb-4">
+                {/* 1. Header UI: Compact Google Verified Institutional Banner (Subtle Sharp Corners rounded-xl, zero bottom excess margin) */}
+                <div className="reveal-scroll rounded-xl sm:rounded-2xl bg-white border border-purple-200/90 shadow-[0_8px_30px_-12px_rgba(46,8,84,0.06)] p-3 sm:p-3.5 lg:p-4 mb-1 sm:mb-1.5">
                     <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 lg:gap-8">
                         
                         {/* Left: Authority Brand Narrative with Progressive Dynamic Scroll Highlight */}
                         <div className="max-w-3xl flex-1">
-                            <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#f7e8fc] text-[#2e0854] text-[11px] font-bold border border-[#eed3f8] shadow-2xs mb-1.5">
-                                {/* Authentic Google 'G' Multi-Color Icon */}
-                                <svg className="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24">
-                                    <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"/>
-                                    <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.1-6.72-4.93H1.25v3.15C3.26 21.36 7.34 24 12 24z"/>
-                                    <path fill="#FBBC05" d="M5.28 14.27c-.25-.72-.38-1.49-.38-2.27s.13-1.55.38-2.27V6.58H1.25C.45 8.18 0 10.03 0 12s.45 3.82 1.25 5.42l4.03-3.15z"/>
-                                    <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.34 0 3.26 2.64 1.25 6.58l4.03 3.15c.95-2.83 3.6-4.98 6.72-4.98z"/>
-                                </svg>
-                                <span>Google Verified Reviews • Palwas Road &amp; Piprali Road Campuses</span>
-                            </div>
-
                             <h2 className="text-xl sm:text-2xl lg:text-[26px] font-bold text-slate-900 tracking-tight leading-snug">
                                 Trusted by{' '}
                                 <span 
@@ -402,7 +396,7 @@ export default function PcpReviewsSection({ initialData = null }) {
                                 >
                                     {/* Base text: Dark Russian Purple (#2e0854) */}
                                     <span className="text-[#2e0854] font-extrabold whitespace-nowrap">
-                                        1,315+ Students &amp; Parents
+                                        {profile.totalReviews ? Number(profile.totalReviews).toLocaleString() : '1,315'}+ Students &amp; Parents
                                     </span>
 
                                     {/* Dynamic scroll highlight layer - fills on scroll, zero rounded corner (rounded-none) */}
@@ -417,7 +411,7 @@ export default function PcpReviewsSection({ initialData = null }) {
                                         aria-hidden="true"
                                     >
                                         <span className="text-white font-extrabold whitespace-nowrap">
-                                            1,315+ Students &amp; Parents
+                                            {profile.totalReviews ? Number(profile.totalReviews).toLocaleString() : '1,315'}+ Students &amp; Parents
                                         </span>
                                     </span>
                                 </span>{' '}
@@ -431,13 +425,16 @@ export default function PcpReviewsSection({ initialData = null }) {
                             {/* Trust badges in Palette Tint (Light #f7e8fc, Pale #eed3f8) */}
                             <div className="flex flex-wrap items-center gap-1.5 mt-2.5 pt-2 border-t border-purple-100">
                                 <span className="inline-flex items-center gap-1 text-[10.5px] font-semibold px-2 py-0.5 rounded-md bg-[#f7e8fc] text-[#2e0854] border border-[#eed3f8]">
-                                    ✓ 100% Authenticated Google Feed
+                                    <Check className="w-3 h-3 text-emerald-600 shrink-0" />
+                                    <span>100% Authenticated Google Feed</span>
                                 </span>
                                 <span className="inline-flex items-center gap-1 text-[10.5px] font-semibold px-2 py-0.5 rounded-md bg-[#f7e8fc] text-[#2e0854] border border-[#eed3f8]">
-                                    ✓ Medical &amp; Engineering Selections
+                                    <Check className="w-3 h-3 text-emerald-600 shrink-0" />
+                                    <span>Medical &amp; Engineering Selections</span>
                                 </span>
                                 <span className="inline-flex items-center gap-1 text-[10.5px] font-semibold px-2 py-0.5 rounded-md bg-[#f7e8fc] text-[#2e0854] border border-[#eed3f8]">
-                                    ✓ Continuous Doubt &amp; Hostel Mentorship
+                                    <Check className="w-3 h-3 text-emerald-600 shrink-0" />
+                                    <span>Continuous Doubt &amp; Hostel Mentorship</span>
                                 </span>
                             </div>
                         </div>
@@ -512,20 +509,20 @@ export default function PcpReviewsSection({ initialData = null }) {
                 </div>
 
                 {/* 2. 5-Column Continuous Scrolling Reviews Container - Height optimized for single desktop screen */}
-                <div className="relative h-[380px] sm:h-[400px] lg:h-[420px] overflow-hidden rounded-2xl sm:rounded-3xl">
+                <div className="relative h-[360px] sm:h-[380px] lg:h-[390px] overflow-hidden rounded-xl">
                     
-                    {/* Top & Bottom Soft Fading Masks */}
+                    {/* Top & Bottom Slim Soft Fading Masks */}
                     <div 
-                        className="pointer-events-none absolute inset-x-0 top-0 h-14 sm:h-16 z-20"
-                        style={{ background: 'linear-gradient(to bottom, #faf7fe 15%, rgba(250,247,254,0.85) 50%, transparent 100%)' }}
+                        className="pointer-events-none absolute inset-x-0 top-0 h-3 sm:h-4 z-20"
+                        style={{ background: 'linear-gradient(to bottom, rgba(37,6,69,0.7) 0%, transparent 100%)' }}
                     />
                     <div 
-                        className="pointer-events-none absolute inset-x-0 bottom-0 h-14 sm:h-16 z-20"
-                        style={{ background: 'linear-gradient(to top, #faf7fe 15%, rgba(250,247,254,0.85) 50%, transparent 100%)' }}
+                        className="pointer-events-none absolute inset-x-0 bottom-0 h-4 sm:h-5 z-20"
+                        style={{ background: 'linear-gradient(to top, #1c0333 0%, rgba(28,3,51,0.6) 50%, transparent 100%)' }}
                     />
 
-                    {/* 5-Column Grid across screen sizes */}
-                    <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3 sm:gap-3.5 h-full">
+                    {/* 5-Column Grid across screen sizes with tight gaps */}
+                    <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-2 sm:gap-2.5 h-full">
                         
                         {/* Column 1: Scrolling UP */}
                         <div className="marquee-column overflow-hidden h-full">
@@ -563,24 +560,6 @@ export default function PcpReviewsSection({ initialData = null }) {
                         </div>
 
                     </div>
-                </div>
-
-                {/* 3. Compact Footer Strip with Guidance & Direct Google Link */}
-                <div className="mt-3 flex flex-col sm:flex-row items-center justify-between gap-2.5 px-4 py-2 rounded-xl bg-white/90 border border-purple-200/70 shadow-2xs">
-                    <span className="text-[11px] text-slate-500 font-medium flex items-center gap-1.5">
-                        <span>💡</span>
-                        <span>Hover over any review card to pause stream and read details</span>
-                    </span>
-
-                    <a
-                        href={profile.reviewLink || "https://search.google.com/local/writereview?placeid=ChIJR3xYQV6kbDkR9PbItQ6ea9A"}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="inline-flex items-center gap-1 text-[11px] font-bold text-[#3b1165] hover:text-[#6947d1] transition-colors"
-                    >
-                        <span>View all {profile.totalReviews?.toLocaleString() || '1,315'} reviews on Google Profile</span>
-                        <ExternalLink className="w-3 h-3" />
-                    </a>
                 </div>
 
             </div>

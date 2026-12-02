@@ -6,11 +6,11 @@
             <loc>{{ $baseUrl }}/{{ ltrim($post->url_path, '/') }}</loc>
             <news:news>
                 <news:publication>
-                    <news:name>{{ config('app.name') }}</news:name>
+                    <news:name>{{ htmlspecialchars(config('app.name'), ENT_XML1, 'UTF-8') }}</news:name>
                     <news:language>en</news:language>
                 </news:publication>
-                <news:publication_date>{{ $post->created_at->tz('UTC')->toAtomString() }}</news:publication_date>
-                <news:title>{{ $post->title }}</news:title>
+                <news:publication_date>{{ $post->created_at ? $post->created_at->tz('UTC')->toAtomString() : now()->tz('UTC')->toAtomString() }}</news:publication_date>
+                <news:title>{{ htmlspecialchars($post->title, ENT_XML1, 'UTF-8') }}</news:title>
             </news:news>
         </url>
     @endforeach

@@ -1,5 +1,5 @@
 import React from 'react';
-import { Sparkles, ArrowRight, Calendar, Trophy, Award, CheckCircle2, ExternalLink } from 'lucide-react';
+import { Sparkles, ArrowRight, Calendar, Trophy, Award, CheckCircle2, ExternalLink, Zap } from 'lucide-react';
 
 export default function PcpOlympiadCountdown() {
     return (
@@ -101,8 +101,9 @@ export default function PcpOlympiadCountdown() {
                                 </div>
 
                                 <div className="text-center mt-4">
-                                    <span className="text-xs text-amber-300 font-bold block">
-                                        ⚡ Limited Seats per Exam Center
+                                    <span className="text-xs text-amber-300 font-bold flex items-center justify-center gap-1">
+                                        <Zap className="w-3.5 h-3.5 text-amber-300 shrink-0" />
+                                        <span>Limited Seats per Exam Center</span>
                                     </span>
                                     <span className="text-[10px] text-purple-200/80">
                                         Online Registration Closes at 11:59 PM

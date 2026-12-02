@@ -1,5 +1,12 @@
 /**
- * PageHero — Reusable hero/header section for static pages in PCP Sikar Brand Theme
+ * PageHero — Reusable hero/header section for static pages
+ * Usage:
+ *   <PageHero
+ *     badge="Browse Topics"          // pill badge text
+ *     badgeIcon={Grid3X3}            // lucide icon component
+ *     title="Explore Categories"     // main h1 (supports JSX for colored spans)
+ *     description="Discover articles..." // subtitle
+ *   />
  */
 
 import React from 'react';
@@ -9,7 +16,7 @@ interface PageHeroProps {
   badgeIcon?: React.ElementType;
   title: React.ReactNode;
   description?: React.ReactNode;
-  children?: React.ReactNode;
+  children?: React.ReactNode; // extra content below description
   className?: string;
 }
 
@@ -24,24 +31,23 @@ export const PageHero: React.FC<PageHeroProps> = ({
   const isCentered = className.includes('text-center');
 
   return (
-    <section className={`relative pt-12 md:pt-16 pb-16 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-[#2e0854] via-[#240642] to-[#14032a] text-white overflow-hidden ${className}`}>
-      {/* Decorative ambient lighting blobs matching Home Page */}
-      <div className="absolute -top-24 -right-24 w-96 h-96 bg-[#5b40cf]/25 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute top-28 -left-20 w-80 h-80 bg-purple-500/15 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute bottom-0 inset-x-0 h-12 bg-gradient-to-t from-white dark:from-[#09090b] to-transparent pointer-events-none" />
+    <section className={`relative pt-4 md:pt-6 pb-12 px-4 sm:px-6 lg:px-8 bg-white dark:bg-[#09090b] overflow-hidden ${className}`}>
+      {/* Decorative blobs */}
+      <div className="absolute -top-20 -right-20 w-96 h-96 bg-orange-100 dark:bg-orange-950/20 rounded-full blur-3xl opacity-40 pointer-events-none" />
+      <div className="absolute top-40 -left-20 w-72 h-72 bg-blue-100 dark:bg-blue-900/20 rounded-full blur-3xl opacity-30 pointer-events-none" />
 
       <div className={`max-w-[1600px] w-full mx-auto px-2 sm:px-4 md:px-6 lg:px-8 relative z-10 ${isCentered ? 'flex flex-col items-center' : ''}`}>
         {badge && (
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 backdrop-blur-md text-amber-300 border border-white/15 text-xs font-bold tracking-widest uppercase mb-5 shadow-sm">
-            {BadgeIcon && <BadgeIcon className="w-3.5 h-3.5 text-amber-400" />}
-            <span>{badge}</span>
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-orange-50 dark:bg-orange-950/40 border border-orange-200/60 dark:border-orange-900/40 text-[#f2650b] dark:text-orange-400 text-xs font-bold tracking-widest uppercase mb-5">
+            {BadgeIcon && <BadgeIcon className="w-3.5 h-3.5" />}
+            {badge}
           </div>
         )}
-        <h1 className="text-3xl sm:text-4xl md:text-5xl font-black text-white tracking-normal leading-snug sm:leading-tight mb-4">
+        <h1 className="text-4xl sm:text-5xl font-extrabold text-slate-900 dark:text-white tracking-tight mb-4">
           {title}
         </h1>
         {description && (
-          <p className={`text-purple-100/90 text-sm sm:text-base md:text-lg max-w-2xl leading-relaxed ${isCentered ? 'text-center mx-auto' : ''}`}>
+          <p className={`text-slate-600 dark:text-zinc-300 text-base sm:text-lg max-w-2xl leading-relaxed ${isCentered ? 'text-center mx-auto' : ''}`}>
             {description}
           </p>
         )}
@@ -54,12 +60,20 @@ export const PageHero: React.FC<PageHeroProps> = ({
 
 /**
  * SectionHeader — Reusable section header with badge + title + description
+ * Usage:
+ *   <SectionHeader
+ *     badge="Verified Business Catalog"
+ *     badgeIcon={ShieldCheck}
+ *     title={<>Explore <span className="text-blue-500">Sectors</span></>}
+ *     description="Browse verified companies..."
+ *     action={<Link>View All</Link>}  // optional right-side action
+ *   />
  */
 
 interface SectionHeaderProps {
   badge?: string;
   badgeIcon?: React.ElementType;
-  badgeColor?: string;
+  badgeColor?: string; // tailwind classes for badge color, defaults to blue
   title: React.ReactNode;
   description?: React.ReactNode;
   action?: React.ReactNode;
@@ -70,7 +84,7 @@ interface SectionHeaderProps {
 export const SectionHeader: React.FC<SectionHeaderProps> = ({
   badge,
   badgeIcon: BadgeIcon,
-  badgeColor = 'bg-[#f7e8fc] text-[#2e0854] border-[#eed3f8]',
+  badgeColor = 'bg-blue-600/10 text-blue-700 dark:text-blue-400 border-blue-600/20',
   title,
   description,
   action,
@@ -82,11 +96,11 @@ export const SectionHeader: React.FC<SectionHeaderProps> = ({
       <div className={center ? 'flex flex-col items-center' : ''}>
         {badge && (
           <div className={`inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold tracking-widest uppercase border mb-3 ${badgeColor}`}>
-            {BadgeIcon && <BadgeIcon className="w-3.5 h-3.5 text-[#5b40cf]" />}
-            <span>{badge}</span>
+            {BadgeIcon && <BadgeIcon className="w-3.5 h-3.5" />}
+            {badge}
           </div>
         )}
-        <h2 className="text-3xl sm:text-4xl font-black text-slate-900 dark:text-white tracking-normal leading-snug">
+        <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">
           {title}
         </h2>
         {description && (
@@ -102,7 +116,10 @@ export const SectionHeader: React.FC<SectionHeaderProps> = ({
 
 
 /**
- * AmberPillButton / BrandButton — Unified CTA buttons in PCP Sikar Brand Palette
+ * AmberPillButton — Reusable amber CTA button
+ * Usage:
+ *   <AmberPillButton onClick={...}>Send Message</AmberPillButton>
+ *   <AmberPillButton as={Link} href="/contact">Contact Us</AmberPillButton>
  */
 
 interface AmberPillButtonProps {
@@ -113,7 +130,6 @@ interface AmberPillButtonProps {
   className?: string;
   children: React.ReactNode;
   type?: 'button' | 'submit' | 'reset';
-  variant?: 'purple' | 'amber';
 }
 
 export const AmberPillButton: React.FC<AmberPillButtonProps> = ({
@@ -124,19 +140,14 @@ export const AmberPillButton: React.FC<AmberPillButtonProps> = ({
   className = '',
   children,
   type = 'button',
-  variant = 'purple',
 }) => {
-  const gradientClass = variant === 'amber'
-    ? 'bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 shadow-amber-500/25'
-    : 'bg-gradient-to-r from-[#2e0854] to-[#5b40cf] hover:from-[#21053d] hover:to-[#492ea3] shadow-purple-950/25';
-
   return (
     <Tag
       href={href}
       onClick={onClick}
       disabled={disabled}
       type={Tag === 'button' ? type : undefined}
-      className={`inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl text-white font-bold text-sm transition-all shadow-md active:scale-[0.98] disabled:opacity-70 disabled:cursor-not-allowed ${gradientClass} ${className}`}
+      className={`inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-gradient-to-r from-[#f2650b] to-[#ea580c] hover:from-[#ea580c] hover:to-[#c2410c] text-white font-bold text-sm transition-all shadow-md shadow-orange-500/20 active:scale-[0.98] disabled:opacity-70 disabled:cursor-not-allowed ${className}`}
     >
       {children}
     </Tag>
@@ -147,34 +158,35 @@ export const BrandButton = AmberPillButton;
 
 /**
  * PillBadge — Small inline badge/tag
+ * Usage:
+ *   <PillBadge icon={Tag} color="amber">Category Name</PillBadge>
  */
 
 interface PillBadgeProps {
   icon?: React.ElementType;
-  color?: 'amber' | 'blue' | 'purple' | 'green' | 'rose' | 'violet' | 'slate';
+  color?: 'amber' | 'blue' | 'green' | 'rose' | 'violet' | 'slate';
   children: React.ReactNode;
   className?: string;
 }
 
 const colorMap: Record<string, string> = {
-  purple: 'bg-purple-100 text-[#2e0854] border-purple-200 dark:bg-purple-950/40 dark:text-purple-300 dark:border-purple-800',
-  amber:  'bg-amber-50 text-amber-800 border-amber-200 dark:bg-amber-950/40 dark:text-amber-300 dark:border-amber-800',
-  blue:   'bg-purple-50 text-[#5b40cf] border-purple-200 dark:bg-purple-950/40 dark:text-purple-300 dark:border-purple-800',
-  green:  'bg-emerald-500/10 text-emerald-700 border-emerald-500/20 dark:text-emerald-400',
-  rose:   'bg-rose-500/10 text-rose-700 border-rose-500/20 dark:text-rose-400',
-  violet: 'bg-purple-100 text-[#2e0854] border-purple-200',
-  slate:  'bg-slate-100 text-slate-700 border-slate-200 dark:bg-zinc-800 dark:text-zinc-300 dark:border-zinc-700',
+  amber:  'bg-orange-50 text-[#f2650b] dark:bg-orange-950/40 dark:text-orange-400 border-orange-200/60 dark:border-orange-900/40',
+  blue:   'bg-blue-50 text-[#082755] dark:bg-blue-950/40 dark:text-blue-300 border-blue-200/60 dark:border-blue-900/40',
+  green:  'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20',
+  rose:   'bg-rose-500/10 text-rose-600 dark:text-rose-400 border-rose-500/20',
+  violet: 'bg-violet-500/10 text-violet-600 dark:text-violet-400 border-violet-500/20',
+  slate:  'bg-slate-100 text-slate-600 dark:bg-zinc-800 dark:text-zinc-400 border-slate-200 dark:border-zinc-700',
 };
 
 export const PillBadge: React.FC<PillBadgeProps> = ({
   icon: Icon,
-  color = 'purple',
+  color = 'amber',
   children,
   className = '',
 }) => {
   return (
-    <span className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold tracking-wide border ${colorMap[color]} ${className}`}>
-      {Icon && <Icon className="w-3 h-3 text-[#5b40cf]" />}
+    <span className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[11px] font-bold tracking-wide border ${colorMap[color]} ${className}`}>
+      {Icon && <Icon className="w-3 h-3" />}
       {children}
     </span>
   );
@@ -183,6 +195,8 @@ export const PillBadge: React.FC<PillBadgeProps> = ({
 
 /**
  * InfoCard — Contact/info card with icon, label, value and sub-text
+ * Usage:
+ *   <InfoCard icon={Mail} color="amber" label="Email Us" value="contact@..." sub="Reply within 24h" />
  */
 
 interface InfoCardProps {
@@ -190,24 +204,18 @@ interface InfoCardProps {
   label: string;
   value: string;
   sub?: string;
-  color?: string;
+  color?: string; // e.g. "bg-amber-500/10 text-amber-600 dark:text-amber-400"
 }
 
-export const InfoCard: React.FC<InfoCardProps> = ({ 
-  icon: Icon, 
-  label, 
-  value, 
-  sub, 
-  color = 'bg-purple-100 text-[#2e0854]' 
-}) => {
+export const InfoCard: React.FC<InfoCardProps> = ({ icon: Icon, label, value, sub, color = 'bg-amber-500/10 text-amber-600 dark:text-amber-400' }) => {
   return (
-    <div className="bg-white dark:bg-[#0c1428] rounded-2xl p-5 border border-purple-100/90 dark:border-slate-800 shadow-sm hover:shadow-md hover:border-purple-300 transition-all duration-200">
+    <div className="bg-white dark:bg-zinc-900 rounded-2xl p-5 transition-all duration-200">
       <div className={`w-11 h-11 rounded-xl ${color} flex items-center justify-center mb-4`}>
         <Icon className="w-5 h-5" />
       </div>
       <h3 className="font-extrabold text-slate-800 dark:text-white text-sm mb-1">{label}</h3>
-      <p className="text-[#2e0854] dark:text-purple-300 font-bold text-sm mb-1">{value}</p>
-      {sub && <p className="text-slate-500 dark:text-slate-400 text-xs font-normal">{sub}</p>}
+      <p className="text-slate-900 dark:text-zinc-200 font-semibold text-sm mb-1">{value}</p>
+      {sub && <p className="text-slate-400 dark:text-zinc-500 text-xs">{sub}</p>}
     </div>
   );
 };

@@ -40,7 +40,7 @@ const PCP_CENTERS = [
     lng: 75.123510,
     zoom: 15,
     embedQuery: 'PCP Sikar Palwas Road',
-    image: '/uploads/pcp_campus_building.png',
+    image: '/uploads/pcp_campus_building.webp',
     googleMapsUrl: 'https://www.google.com/maps/search/?api=1&query=PCP+Palwas+Road+Sikar',
     facilities: [
       '100+ Acre Residential Hub',
@@ -453,7 +453,7 @@ export default function PcpCampusMapSection() {
                         alt={selectedCenter.name}
                         className="w-full h-full object-cover"
                         onError={(e) => {
-                          e.target.src = '/uploads/pcp_campus_building.png';
+                          e.target.src = '/uploads/pcp_campus_building.webp';
                         }}
                       />
                     </div>

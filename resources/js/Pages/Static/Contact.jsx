@@ -1,410 +1,243 @@
 import React, { useState } from 'react';
-import { Head, Link, useForm } from '@inertiajs/react';
+import { Head, Link } from '@inertiajs/react';
 import GlobalNavbar from '../../NextComponents/GlobalNavbar';
 import BlogFooter from '../../NextComponents/BlogFooter';
-import { Mail, MapPin, Phone, Send, MessageSquare, ArrowRight, Clock, CheckCircle2, Building2, Sparkles, ShieldCheck } from 'lucide-react';
+import { Mail, MapPin, Phone, Send, MessageSquare, ArrowRight, Clock, CheckCircle2 } from 'lucide-react';
+import { PageHero, InfoCard, AmberPillButton } from '../../NextComponents/UI';
+import AnimatedBorderCard from '../../Components/AnimatedBorderCard';
+import { useForm } from '@inertiajs/react';
 
 export default function Contact() {
     const [submitted, setSubmitted] = useState(false);
-    const [isSubmitting, setIsSubmitting] = useState(false);
-    const [formData, setFormData] = useState({
-        student_name: '',
+    const { data, setData, post, processing, errors, reset } = useForm({
+        name: '',
+        email: '',
         phone: '',
-        course: 'NEET-UG Medical',
-        campus: 'Palwas Road Residential HQ, Sikar',
+        subject: '',
         message: ''
     });
 
-    const handleSubmit = async (e) => {
+    const handleSubmit = (e) => {
         e.preventDefault();
-        if (!formData.student_name.trim() || !formData.phone.trim()) return;
-
-        setIsSubmitting(true);
-        try {
-            const basePath = typeof window !== 'undefined' && window.BASE_PATH ? window.BASE_PATH : '';
-            const resp = await fetch(`${basePath}/api/inquiries`, {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                    'Accept': 'application/json',
-                    'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || ''
-                },
-                body: JSON.stringify({
-                    student_name: formData.student_name,
-                    phone: formData.phone,
-                    course: `${formData.course} (${formData.campus})`,
-                    business_name: 'PCP Sikar',
-                    source: 'contact_page_form',
-                    message: `Preferred Campus: ${formData.campus} | Query: ${formData.message}`
-                })
-            });
-            const data = await resp.json();
-            if (data.success) {
+        post(route('page.contact.submit'), {
+            onSuccess: () => {
                 setSubmitted(true);
+                reset();
             }
-        } catch (err) {
-            console.error(err);
-        } finally {
-            setIsSubmitting(false);
-        }
+        });
     };
 
-    const campusCards = [
+    const contactInfo = [
         {
-            title: 'Palwas Road Headquarters',
-            category: 'Main Residential Campus',
-            phone: '9610-89-2222',
-            phoneSec: '9610-61-2222',
-            email: 'pcpsikar@gmail.com',
-            address: 'Palwas Road, Sikar (Raj.) 332001',
-            badge: '100+ Acre Campus'
+            icon: Mail,
+            label: 'Email Us',
+            value: 'admin@sikarshiksha.com',
+            sub: 'We reply within 24 hours',
+            color: 'bg-amber-500/10 text-amber-600 dark:text-amber-400',
         },
         {
-            title: 'Piprali Road Classroom Wing',
-            category: 'Classroom & Test Center',
-            phone: '9610-53-2222',
-            phoneSec: '9610-83-2222',
-            email: 'pcppalwasroad@gmail.com',
-            address: 'Elenza Heights, Piprali Road, Sikar',
-            badge: 'Coaching Hub'
+            icon: Phone,
+            label: 'Call Us',
+            value: '+91 98765 43210',
+            sub: 'Mon – Sat, 9am – 6pm IST',
+            color: 'bg-blue-500/10 text-blue-600 dark:text-blue-400',
         },
         {
-            title: 'Jaipur Gopalpura Center',
-            category: 'Metro Target Division',
-            phone: '9610-57-2222',
-            phoneSec: '9610-83-2222',
-            email: 'pcpjaipur1@gmail.com',
-            address: 'Balaji Tower, Gopalpura Bypass, Jaipur',
-            badge: 'New 2026 Center'
+            icon: MapPin,
+            label: 'Location',
+            value: 'Sikar, Rajasthan, India',
+            sub: 'Education Hub of India',
+            color: 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400',
         },
         {
-            title: 'Central Admissions Desk',
-            category: '24/7 Student Counseling',
-            phone: '9610-89-2222',
-            phoneSec: '1800-123-2222',
-            email: 'info@sikareducationhub.com',
-            address: 'Open 8:00 AM to 8:00 PM (All 7 Days)',
-            badge: 'Quick Helpline'
-        }
+            icon: Clock,
+            label: 'Working Hours',
+            value: '9:00 AM – 6:00 PM',
+            sub: 'Monday to Saturday',
+            color: 'bg-violet-500/10 text-violet-600 dark:text-violet-400',
+        },
     ];
 
     return (
-        <div className="bg-[#faf7fe] dark:bg-[#070d1e] min-h-screen flex flex-col font-sans selection:bg-purple-800 selection:text-white">
+        <div className="bg-white dark:bg-[#09090b] min-h-screen flex flex-col font-sans">
             <Head>
-                <title>Contact Us &amp; Campus Helpline | PCP Sikar &amp; Sikar Education Hub</title>
-                <meta name="description" content="Get in touch with PCP Sikar and Sikar Education Hub. Palwas Road HQ, Piprali Road campus, and Jaipur center helplines, location maps, and admission counselor contact." />
+                <title>Contact Us | Sikar Education Hub</title>
+                <meta name="description" content="Have a question about coaching or schools in Sikar? Reach out to the Sikar Education Hub team with suggestions, corrections, or topics you want us to cover next." />
+                <meta name="keywords" content="contact Sikar Education Hub, Sikar Education Hub contact, contact coaching guide Sikar, Sikar education contact, coaching information Sikar, education queries Sikar, coaching feedback Sikar" />
+                
+                {/* Open Graph / Facebook */}
+                <meta property="og:type" content="website" />
+                <meta property="og:title" content="Contact Sikar Education Hub - Helpline Number, Email, Location" />
+                <meta property="og:description" content="Questions, corrections, or ideas for new guides? Use this contact page to reach the Sikar Education Hub team and help us improve our coverage of coaching and schools in Sikar." />
+                
+                {/* Twitter */}
+                <meta name="twitter:card" content="summary_large_image" />
+                <meta name="twitter:title" content="Contact Sikar Education Hub" />
+                <meta name="twitter:description" content="Got a question about coaching or schools in Sikar? Send a message to the Sikar Education Hub team with your feedback, corrections, or topic suggestions." />
             </Head>
-            
             <GlobalNavbar />
 
-            {/* PCP Luxury Hero Header */}
-            <section className="relative pt-12 pb-20 md:pt-16 md:pb-28 bg-gradient-to-b from-[#2e0854] via-[#240642] to-[#120326] text-white overflow-hidden">
-                {/* Ambient Glows */}
-                <div className="absolute top-1/4 -left-20 w-[500px] h-[500px] bg-[#5b40cf]/25 rounded-full blur-[140px] pointer-events-none" />
-                <div className="absolute top-1/3 -right-20 w-[450px] h-[450px] bg-purple-600/20 rounded-full blur-[130px] pointer-events-none" />
+            {/* Hero Section */}
+            <PageHero
+                badge="Get In Touch"
+                badgeIcon={MessageSquare}
+                title={<>We'd love to <span className="text-amber-500">hear from you</span></>}
+                description="Have a question about coaching institutes, want to list your institute, or just want to say hello? Reach out — we'll get back to you quickly."
+                className="text-center"
+            />
 
-                <div className="w-full max-w-[1480px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12 relative z-10 text-center">
-                    
-                    {/* Breadcrumbs */}
-                    <div className="inline-flex items-center gap-2 text-xs font-semibold text-purple-200/80 mb-6 bg-white/5 border border-white/10 px-3.5 py-1.5 rounded-full backdrop-blur-md">
-                        <Link href="/" className="hover:text-amber-300 transition-colors">Home</Link>
-                        <span>›</span>
-                        <span className="text-amber-300 font-bold">Contact &amp; Counseling</span>
-                    </div>
-
-                    <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/15 text-amber-300 text-xs font-black uppercase tracking-widest mb-4 shadow-sm">
-                        <Sparkles className="w-3.5 h-3.5 text-amber-400" />
-                        <span>24/7 ADMISSION HELPLINE &amp; CAMPUS VISITS</span>
-                    </div>
-
-                    <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black text-white tracking-normal leading-snug max-w-4xl mx-auto mb-4">
-                        We're Here to Guide Your <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-yellow-200 to-amber-400">Medical &amp; IIT Journey.</span>
-                    </h1>
-
-                    <p className="text-purple-100/90 text-sm sm:text-base md:text-lg max-w-2xl mx-auto leading-relaxed font-normal">
-                        Visit our 100+ acre residential campus in Sikar, connect with experienced faculty counselors, or get instant batch and scholarship guidance over phone and WhatsApp.
-                    </p>
-
-                    {/* Parallel Action Buttons */}
-                    <div className="mt-8 flex flex-row items-center justify-center gap-2.5 sm:gap-4 w-full max-w-md mx-auto">
-                        <a 
-                            href="tel:+919610892222"
-                            className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 sm:gap-2 px-3.5 sm:px-6 py-3 sm:py-3.5 rounded-full bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-slate-950 font-black text-xs sm:text-sm shadow-lg shadow-amber-500/25 transition-all no-underline text-center"
-                        >
-                            <Phone className="w-4 h-4 text-slate-950" />
-                            <span className="sm:hidden">Call Helpline</span>
-                            <span className="hidden sm:inline">Call Helpline: 9610-89-2222</span>
-                        </a>
-
-                        <a 
-                            href="https://wa.me/919610892222?text=Hello%20PCP%20Sikar,%20I%20want%20to%20know%20more%20about%20admissions."
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 sm:gap-2 px-3.5 sm:px-6 py-3 sm:py-3.5 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs sm:text-sm shadow-lg shadow-emerald-600/25 transition-all no-underline text-center"
-                        >
-                            <MessageSquare className="w-4 h-4 text-white" />
-                            <span className="sm:hidden">WhatsApp</span>
-                            <span className="hidden sm:inline">Chat on WhatsApp</span>
-                        </a>
-                    </div>
-
-                </div>
-            </section>
-
-            {/* 4 Campus Helplines Grid (-mt-10 overlap) */}
-            <section className="relative z-20 w-full max-w-[1480px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12 -mt-10 sm:-mt-12">
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
-                    {campusCards.map((camp, idx) => (
-                        <div 
-                            key={idx} 
-                            className="bg-white dark:bg-[#0c1428] rounded-2xl p-5 border border-purple-100/90 dark:border-slate-800 shadow-lg shadow-purple-950/5 hover:border-[#5b40cf] hover:shadow-xl transition-all duration-300 flex flex-col justify-between"
-                        >
-                            <div>
-                                <div className="flex items-center justify-between mb-3">
-                                    <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-purple-50 text-[#2e0854] text-[10px] font-bold uppercase tracking-wider border border-purple-200">
-                                        <Building2 className="w-3 h-3 text-[#5b40cf]" />
-                                        <span>{camp.badge}</span>
-                                    </span>
-                                    <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-                                </div>
-
-                                <h3 className="font-extrabold text-slate-900 dark:text-white text-base mb-1">
-                                    {camp.title}
-                                </h3>
-                                <p className="text-xs text-[#5b40cf] font-semibold mb-3">
-                                    {camp.category}
-                                </p>
-                                <p className="text-xs text-slate-500 dark:text-slate-400 mb-4 flex items-start gap-1.5 leading-relaxed">
-                                    <MapPin className="w-3.5 h-3.5 text-[#5b40cf] shrink-0 mt-0.5" />
-                                    <span>{camp.address}</span>
-                                </p>
-                            </div>
-
-                            <div className="pt-3 border-t border-purple-50 dark:border-slate-800 space-y-1.5 text-xs">
-                                <div className="flex items-center justify-between">
-                                    <span className="text-slate-500">Helpline:</span>
-                                    <a href={`tel:${camp.phone.replace(/-/g, '')}`} className="font-bold text-[#2e0854] dark:text-purple-300 hover:text-[#5b40cf]">
-                                        {camp.phone}
-                                    </a>
-                                </div>
-                                <div className="flex items-center justify-between">
-                                    <span className="text-slate-500">Email:</span>
-                                    <a href={`mailto:${camp.email}`} className="font-medium text-slate-700 dark:text-slate-300 hover:text-[#5b40cf] truncate max-w-[150px]">
-                                        {camp.email}
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
+            {/* Contact Info Cards */}
+            <section className="py-12 px-4 sm:px-6 md:px-8 lg:px-10 xl:px-12 2xl:px-14 bg-slate-50 dark:bg-zinc-950 border-y border-slate-200 dark:border-zinc-800/60">
+                <div className="max-w-[1600px] mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                    {contactInfo.map((item) => (
+                        <AnimatedBorderCard key={item.label} containerClassName="h-full">
+                            <InfoCard
+                                icon={item.icon}
+                                label={item.label}
+                                value={item.value}
+                                sub={item.sub}
+                                color={item.color}
+                            />
+                        </AnimatedBorderCard>
                     ))}
                 </div>
             </section>
 
-            {/* Main Content: Counseling Form + Campus Visits Guide */}
-            <section className="py-16 sm:py-20 w-full max-w-[1480px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12 flex-grow">
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
-                    
-                    {/* Left: Guidance & Trust */}
-                    <div className="lg:col-span-5 space-y-8">
+            {/* Main Content */}
+            <section className="py-16 px-4 sm:px-6 md:px-8 lg:px-10 xl:px-12 2xl:px-14 bg-white dark:bg-[#09090b] flex-grow">
+                <div className="max-w-[1600px] mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+
+                    {/* Left — Info */}
+                    <div className="space-y-8">
                         <div>
-                            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-purple-100 text-[#2e0854] text-xs font-bold uppercase tracking-wider mb-3 border border-purple-200">
-                                <ShieldCheck className="w-3.5 h-3.5 text-[#5b40cf]" />
-                                Direct Admission Desk
-                            </span>
-                            <h2 className="text-2xl sm:text-4xl font-black text-slate-900 dark:text-white tracking-normal leading-snug">
-                                Plan Your Campus Visit or <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#2e0854] to-[#5b40cf]">Request Counseling.</span>
+                            <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight mb-4">
+                                Let's start a <span className="text-[#f2650b]">conversation</span>
                             </h2>
-                            <p className="mt-3 text-slate-600 dark:text-slate-300 text-sm sm:text-base leading-relaxed">
-                                Our senior academic counselors provide transparent evaluation of your child's stream selection, dropper batch eligibility, and hostel arrangements.
+                            <p className="text-slate-500 dark:text-zinc-400 text-base leading-relaxed">
+                                Whether you're a student looking for the right coaching, an institute wanting to list your services, or a partner — our team is here to help.
                             </p>
                         </div>
 
-                        {/* What happens next */}
-                        <div className="space-y-3.5">
-                            <h4 className="text-xs font-black text-slate-900 dark:text-white uppercase tracking-wider">
-                                What to expect when you contact us:
-                            </h4>
+                        {/* Reasons to contact */}
+                        <div className="space-y-3">
                             {[
-                                'Direct consultation with experienced NEET/JEE subject mentors.',
-                                'Complete syllabus roadmap & fee structure explanation.',
-                                'Hostel accommodation & steam mess walk-through booking.',
-                                'Prince Olympiad & P-SAT scholarship evaluation (up to 100% waiver).',
-                                'Zero pressure, honest academic counseling based on aptitude.'
-                            ].map((item, idx) => (
-                                <div key={idx} className="flex items-start gap-3 text-xs sm:text-sm text-slate-700 dark:text-slate-300">
-                                    <div className="w-5 h-5 rounded-full bg-purple-100 dark:bg-purple-950/60 flex items-center justify-center shrink-0 mt-0.5 border border-purple-200">
-                                        <CheckCircle2 className="w-3.5 h-3.5 text-[#5b40cf]" />
-                                    </div>
-                                    <span>{item}</span>
+                                'General inquiries about the platform',
+                                'Business listing & verification requests',
+                                'Report a review or incorrect listing',
+                                'Press & media inquiries',
+                                'Partnership & collaboration opportunities',
+                            ].map((reason) => (
+                                <div key={reason} className="flex items-center gap-3 text-sm text-slate-600 dark:text-zinc-400">
+                                    <CheckCircle2 className="w-4 h-4 text-amber-500 shrink-0" />
+                                    {reason}
                                 </div>
                             ))}
                         </div>
 
-                        {/* Direct FAQ Prompt Card */}
-                        <div className="rounded-2xl p-6 bg-gradient-to-br from-[#2e0854] to-[#5b40cf] text-white shadow-xl shadow-purple-950/10">
-                            <h3 className="font-black text-lg mb-1">Have Real Doubts About Hostels?</h3>
-                            <p className="text-purple-100 text-xs sm:text-sm mb-4 leading-relaxed font-normal">
-                                Read our full parent doubts breakdown covering mobile phone restrictions, 12-hour faculty doubt counters, and weekly dropper batches.
-                            </p>
-                            <Link 
-                                href="/courses/neet-ug#faq" 
-                                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white text-[#2e0854] hover:bg-amber-300 font-bold text-xs transition-colors no-underline shadow-sm"
-                            >
-                                <span>Read Parent FAQs</span>
-                                <ArrowRight className="w-3.5 h-3.5" />
-                            </Link>
+                        {/* Quick links */}
+                        <div className="bg-slate-900 dark:bg-zinc-900 rounded-2xl p-6 border border-slate-800 dark:border-zinc-800">
+                            <p className="text-white font-bold mb-1">Browse our FAQ first</p>
+                            <p className="text-slate-400 text-sm mb-4">You might find a quick answer to your question there.</p>
+                            <AmberPillButton as={Link} href="/#faq">
+                                View FAQ <ArrowRight className="w-4 h-4" />
+                            </AmberPillButton>
                         </div>
-
                     </div>
 
-                    {/* Right: Direct Inquiry Form */}
-                    <div className="lg:col-span-7">
-                        <div className="bg-white dark:bg-[#0c1428] rounded-3xl p-6 sm:p-10 border border-purple-100 dark:border-slate-800 shadow-xl shadow-purple-950/5">
-                            
-                            {submitted ? (
-                                <div className="text-center py-12 space-y-4">
-                                    <div className="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 mx-auto flex items-center justify-center border-2 border-emerald-200 shadow-sm">
-                                        <CheckCircle2 className="w-8 h-8" />
-                                    </div>
-                                    <h3 className="text-2xl font-black text-slate-900 dark:text-white">Inquiry Received!</h3>
-                                    <p className="text-slate-600 dark:text-slate-300 text-sm max-w-md mx-auto leading-relaxed">
-                                        Thank you, <strong>{formData.student_name}</strong>. A senior academic counselor from PCP Sikar will call you shortly on <strong>{formData.phone}</strong>.
-                                    </p>
-                                    <div className="pt-4 flex justify-center gap-3">
-                                        <button
-                                            onClick={() => setSubmitted(false)}
-                                            className="px-5 py-2.5 rounded-xl bg-purple-50 hover:bg-purple-100 text-[#2e0854] font-bold text-xs border border-purple-200 transition-colors"
-                                        >
-                                            Submit Another Query
-                                        </button>
-                                        <a
-                                            href="https://wa.me/919610892222"
-                                            target="_blank"
-                                            rel="noopener noreferrer"
-                                            className="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs transition-colors no-underline flex items-center gap-1.5"
-                                        >
-                                            <MessageSquare className="w-3.5 h-3.5" />
-                                            <span>Chat on WhatsApp</span>
-                                        </a>
-                                    </div>
+                    {/* Right — Form */}
+                    <div className="bg-slate-50 dark:bg-zinc-900 rounded-3xl p-8 border border-slate-200 dark:border-zinc-800 shadow-sm">
+                        {submitted ? (
+                            <div className="flex flex-col items-center justify-center py-12 text-center gap-4">
+                                <div className="w-16 h-16 rounded-full bg-emerald-100 dark:bg-emerald-500/10 flex items-center justify-center">
+                                    <CheckCircle2 className="w-8 h-8 text-emerald-600 dark:text-emerald-400" />
                                 </div>
-                            ) : (
-                                <form onSubmit={handleSubmit} className="space-y-5">
-                                    <div>
-                                        <span className="text-xs font-bold text-[#5b40cf] uppercase tracking-wider block mb-1">
-                                            Direct Student Form
-                                        </span>
-                                        <h3 className="text-2xl font-black text-slate-900 dark:text-white tracking-normal">
-                                            Send Us An Inquiry
-                                        </h3>
-                                        <p className="text-xs text-slate-500 mt-1">
-                                            Fill your details below. We typically respond within 15 to 30 minutes.
-                                        </p>
-                                    </div>
-
+                                <h3 className="text-2xl font-extrabold text-slate-900 dark:text-white">Message Sent!</h3>
+                                <p className="text-slate-500 dark:text-zinc-400 text-sm max-w-xs">
+                                    Thank you for reaching out. Our team will get back to you within 24 hours.
+                                </p>
+                                <button
+                                    onClick={() => setSubmitted(false)}
+                                    className="mt-2 text-sm font-bold text-amber-600 dark:text-amber-400 hover:underline"
+                                >
+                                    Send another message
+                                </button>
+                            </div>
+                        ) : (
+                            <>
+                                <h3 className="text-xl font-extrabold text-slate-900 dark:text-white mb-6">Send us a message</h3>
+                                <form className="space-y-4" onSubmit={handleSubmit}>
                                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                         <div>
-                                            <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase mb-1">
-                                                Student Full Name *
-                                            </label>
-                                            <input 
-                                                type="text" 
+                                            <label className="block text-xs font-bold text-slate-700 dark:text-zinc-300 mb-1.5">Your Name</label>
+                                            <input
+                                                type="text"
+                                                value={data.name}
+                                                onChange={e => setData('name', e.target.value)}
+                                                className="w-full px-4 py-3 bg-white dark:bg-zinc-800 border border-transparent hover:border-amber-400 dark:hover:border-amber-500 outline-none rounded-xl text-sm text-slate-900 dark:text-white placeholder-slate-400 focus:border-amber-500 focus:ring-2 focus:ring-amber-500/30 transition-all"
+                                                placeholder="Rahul Sharma"
                                                 required
-                                                value={formData.student_name}
-                                                onChange={(e) => setFormData({ ...formData, student_name: e.target.value })}
-                                                placeholder="e.g. Aman Sharma"
-                                                className="w-full px-4 py-2.5 rounded-xl border border-purple-200/90 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-white text-sm focus:border-[#5b40cf] focus:ring-2 focus:ring-purple-100 outline-none shadow-2xs"
                                             />
+                                            {errors.name && <div className="text-red-500 text-xs mt-1">{errors.name}</div>}
                                         </div>
                                         <div>
-                                            <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase mb-1">
-                                                WhatsApp Mobile Number *
-                                            </label>
-                                            <input 
-                                                type="tel" 
+                                            <label className="block text-xs font-bold text-slate-700 dark:text-zinc-300 mb-1.5">Email Address</label>
+                                            <input
+                                                type="email"
+                                                value={data.email}
+                                                onChange={e => setData('email', e.target.value)}
+                                                className="w-full px-4 py-3 bg-white dark:bg-zinc-800 border border-transparent hover:border-amber-400 dark:hover:border-amber-500 outline-none rounded-xl text-sm text-slate-900 dark:text-white placeholder-slate-400 focus:border-amber-500 focus:ring-2 focus:ring-amber-500/30 transition-all"
+                                                placeholder="rahul@example.com"
                                                 required
-                                                value={formData.phone}
-                                                onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                                                placeholder="10-digit mobile number"
-                                                className="w-full px-4 py-2.5 rounded-xl border border-purple-200/90 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-white text-sm focus:border-[#5b40cf] focus:ring-2 focus:ring-purple-100 outline-none shadow-2xs"
                                             />
-                                        </div>
-                                    </div>
-
-                                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                                        <div>
-                                            <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase mb-1">
-                                                Course of Interest
-                                            </label>
-                                            <select
-                                                value={formData.course}
-                                                onChange={(e) => setFormData({ ...formData, course: e.target.value })}
-                                                className="w-full px-4 py-2.5 rounded-xl border border-purple-200/90 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-white text-sm focus:border-[#5b40cf] focus:ring-2 focus:ring-purple-100 outline-none shadow-2xs"
-                                            >
-                                                <option value="NEET-UG Medical">NEET-UG Medical (11th, 12th &amp; Target)</option>
-                                                <option value="IIT-JEE Engineering">IIT-JEE Engineering (Main + Advanced)</option>
-                                                <option value="Pre-Foundation">Pre-Foundation (Class 5th - 10th)</option>
-                                                <option value="NDA Defence Academy">NDA &amp; Defence Academy (Prince)</option>
-                                            </select>
-                                        </div>
-                                        <div>
-                                            <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase mb-1">
-                                                Preferred Campus
-                                            </label>
-                                            <select
-                                                value={formData.campus}
-                                                onChange={(e) => setFormData({ ...formData, campus: e.target.value })}
-                                                className="w-full px-4 py-2.5 rounded-xl border border-purple-200/90 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-white text-sm focus:border-[#5b40cf] focus:ring-2 focus:ring-purple-100 outline-none shadow-2xs"
-                                            >
-                                                <option value="Palwas Road Residential HQ, Sikar">Palwas Road Residential HQ, Sikar</option>
-                                                <option value="Piprali Road Campus, Sikar">Piprali Road Campus, Sikar</option>
-                                                <option value="Jaipur Gopalpura Bypass Center">Jaipur Gopalpura Bypass Center</option>
-                                            </select>
+                                            {errors.email && <div className="text-red-500 text-xs mt-1">{errors.email}</div>}
                                         </div>
                                     </div>
 
                                     <div>
-                                        <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase mb-1">
-                                            Your Question or Hostel Requirements (Optional)
-                                        </label>
-                                        <textarea
-                                            rows={4}
-                                            value={formData.message}
-                                            onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                                            placeholder="Ask about batch timings, hostel accommodation, dropper batches, or fee concessions..."
-                                            className="w-full px-4 py-2.5 rounded-xl border border-purple-200/90 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-white text-sm focus:border-[#5b40cf] focus:ring-2 focus:ring-purple-100 outline-none shadow-2xs"
+                                        <label className="block text-xs font-bold text-slate-700 dark:text-zinc-300 mb-1.5">Phone Number (Optional)</label>
+                                        <input
+                                            type="tel"
+                                            value={data.phone}
+                                            onChange={e => setData('phone', e.target.value)}
+                                            className="w-full px-4 py-3 bg-white dark:bg-zinc-800 border border-transparent hover:border-amber-400 dark:hover:border-amber-500 outline-none rounded-xl text-sm text-slate-900 dark:text-white placeholder-slate-400 focus:border-amber-500 focus:ring-2 focus:ring-amber-500/30 transition-all"
+                                            placeholder="+91 98765 43210"
                                         />
+                                        {errors.phone && <div className="text-red-500 text-xs mt-1">{errors.phone}</div>}
                                     </div>
 
-                                    <button
-                                        type="submit"
-                                        disabled={isSubmitting}
-                                        className="w-full py-3.5 px-6 rounded-xl font-black text-sm bg-gradient-to-r from-[#2e0854] to-[#5b40cf] hover:from-[#21053d] hover:to-[#492ea3] text-white shadow-lg shadow-purple-950/20 hover:shadow-purple-950/35 transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-70"
-                                    >
-                                        {isSubmitting ? (
-                                            <>
-                                                <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
-                                                <span>Submitting Details...</span>
-                                            </>
-                                        ) : (
-                                            <>
-                                                <span>Submit Counseling Inquiry</span>
-                                                <Send className="w-4 h-4" />
-                                            </>
-                                        )}
-                                    </button>
-
-                                    <div className="text-center pt-1">
-                                        <span className="text-[11px] text-slate-500 font-medium">
-                                            🔒 Your contact information is 100% private. PCP Sikar never shares student phone numbers.
-                                        </span>
+                                    <div>
+                                        <label className="block text-xs font-bold text-slate-700 dark:text-zinc-300 mb-1.5">Subject</label>
+                                        <input
+                                            type="text"
+                                            value={data.subject}
+                                            onChange={e => setData('subject', e.target.value)}
+                                            className="w-full px-4 py-3 bg-white dark:bg-zinc-800 border border-transparent hover:border-amber-400 dark:hover:border-amber-500 outline-none rounded-xl text-sm text-slate-900 dark:text-white placeholder-slate-400 focus:border-amber-500 focus:ring-2 focus:ring-amber-500/30 transition-all"
+                                            placeholder="What's this about?"
+                                            required
+                                        />
+                                        {errors.subject && <div className="text-red-500 text-xs mt-1">{errors.subject}</div>}
                                     </div>
 
+                                    <div>
+                                        <label className="block text-xs font-bold text-slate-700 dark:text-zinc-300 mb-1.5">Message</label>
+                                        <textarea
+                                            value={data.message}
+                                            onChange={e => setData('message', e.target.value)}
+                                            className="w-full px-4 py-3 bg-white dark:bg-zinc-800 border border-transparent hover:border-amber-400 dark:hover:border-amber-500 outline-none rounded-xl text-sm text-slate-900 dark:text-white placeholder-slate-400 focus:border-amber-500 focus:ring-2 focus:ring-amber-500/30 transition-all h-32 resize-none"
+                                            placeholder="Tell us how we can help you..."
+                                            required
+                                        ></textarea>
+                                        {errors.message && <div className="text-red-500 text-xs mt-1">{errors.message}</div>}
+                                    </div>
+
+                                    <AmberPillButton type="submit" className="w-full mt-4" disabled={processing}>
+                                        <Send className="w-4 h-4" />
+                                        {processing ? 'Sending...' : 'Send Message'}
+                                    </AmberPillButton>
                                 </form>
-                            )}
-
-                        </div>
+                            </>
+                        )}
                     </div>
-
                 </div>
             </section>
 

@@ -172,7 +172,10 @@ export default function PcpAppEcosystem() {
 
                     <div className="p-6 sm:p-8 flex flex-col justify-center">
                         <div className="flex items-baseline gap-2">
-                            <span className="text-3xl sm:text-4xl font-black text-amber-500 tracking-tight">4.6★</span>
+                            <span className="text-3xl sm:text-4xl font-black text-amber-500 tracking-tight flex items-center gap-1">
+                                <span>4.6</span>
+                                <Star className="w-6 h-6 fill-amber-500 text-amber-500 inline" />
+                            </span>
                             <span className="text-xs font-bold text-slate-500 uppercase">Average Rating</span>
                         </div>
                         <h4 className="text-base font-black text-slate-800 mt-1">

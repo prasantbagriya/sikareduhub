@@ -21,6 +21,14 @@ class GoogleSearchConsoleTest extends TestCase
 
     public function test_google_auth_service_can_fetch_access_token(): void
     {
+        \Illuminate\Support\Facades\Http::fake([
+            'oauth2.googleapis.com/token' => \Illuminate\Support\Facades\Http::response([
+                'access_token' => 'ya29.mocked_test_access_token',
+                'expires_in' => 3600,
+                'token_type' => 'Bearer',
+            ], 200),
+        ]);
+
         $authService = app(GoogleAuthService::class);
         $token = $authService->getAccessToken();
         

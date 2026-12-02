@@ -379,7 +379,7 @@ export default function PinterestHubPage({
               </div>
             </div>
             <button
-              onClick={() => router.post('/admin/system-upgrade')}
+              onClick={() => { window.location.href = '/app-upgrade'; }}
               style={{
                 background: '#dc2626',
                 color: '#fff',

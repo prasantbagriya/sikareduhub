@@ -10,7 +10,8 @@ import {
     GraduationCap, 
     Award,
     Flame,
-    BellRing
+    BellRing,
+    Pin
 } from 'lucide-react';
 
 export default function PcpCommunitySection() {
@@ -138,8 +139,9 @@ export default function PcpCommunitySection() {
                                 <span className="text-xs font-black text-white truncate">PCP Daily Quiz Bot</span>
                                 <span className="text-[10px] text-purple-300/70 shrink-0">Today 10:23 AM</span>
                             </div>
-                            <p className="text-[11px] text-purple-200/90 leading-snug mt-1 font-normal">
-                                🔥 <strong>NEET 2026 Target:</strong> 45 Biology NCERT Questions with video solutions now live! Solve now.
+                            <p className="text-[11px] text-purple-200/90 leading-snug mt-1 font-normal flex items-start gap-1">
+                                <Flame className="w-3.5 h-3.5 text-amber-400 shrink-0 mt-0.5" />
+                                <span><strong>NEET 2026 Target:</strong> 45 Biology NCERT Questions with video solutions now live! Solve now.</span>
                             </p>
                         </div>
                     </div>
@@ -154,8 +156,9 @@ export default function PcpCommunitySection() {
                                 <span className="text-xs font-black text-white truncate">Arjun (JEE Adv AIR-225)</span>
                                 <span className="text-[10px] text-purple-300/70 shrink-0">Today 10:23 AM</span>
                             </div>
-                            <p className="text-[11px] text-purple-200/90 leading-snug mt-1 font-normal">
-                                Just passed my evaluation! Permanent faculty resolved my Rotational doubt on desk. Revision notes pinned 📌
+                            <p className="text-[11px] text-purple-200/90 leading-snug mt-1 font-normal flex items-center gap-1">
+                                <span>Just passed my evaluation! Permanent faculty resolved my Rotational doubt on desk. Revision notes pinned</span>
+                                <Pin className="w-3 h-3 text-purple-300 shrink-0" />
                             </p>
                         </div>
                     </div>

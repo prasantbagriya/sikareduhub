@@ -296,11 +296,7 @@ const EditorialFeed = ({
                         <div className="flex items-center gap-3 mb-4">
                             <div className="w-12 h-12 rounded-xl bg-white dark:bg-zinc-800 p-2 border border-slate-200 dark:border-zinc-700 flex items-center justify-center shrink-0">
                                 <img
-                                    src="/images/384/2026/07/Logo_sikareducationhub.png"
-                                    loading="lazy"
-                                    decoding="async"
-                                    width="48"
-                                    height="48"
+                                    src="/uploads/2026/07/Logo_sikareducationhub.png"
                                     alt="Sikar Education Hub"
                                     className="w-full h-full object-contain"
                                 />

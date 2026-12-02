@@ -1,4 +1,10 @@
 <IfModule mod_rewrite.c>
     RewriteEngine On
+
+    # Force HTTPS and Non-WWW directly in single hop without exposing /public
+    RewriteCond %{HTTPS} off [OR]
+    RewriteCond %{HTTP_HOST} ^www\.(.+) [NC]
+    RewriteRule ^ https://sikareducationhub.com%{REQUEST_URI} [L,R=301]
+
     RewriteRule ^(.*)$ public/$1 [L]
 </IfModule>

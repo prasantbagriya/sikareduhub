@@ -14,7 +14,8 @@ class DatabaseExportController extends Controller
      */
     public function downloadFullSql(Request $request): BinaryFileResponse
     {
-        $dbName = $request->query('database', 'coachtim_lara427');
+        $rawDbName = (string) $request->query('database', 'coachtim_lara427');
+        $dbName = preg_replace('/[^a-zA-Z0-9_-]/', '', $rawDbName) ?: 'coachtim_lara427';
         Artisan::call('db:export-mysql', ['--database' => $dbName]);
 
         $filePath = database_path("{$dbName}_dump.sql");
@@ -32,7 +33,7 @@ class DatabaseExportController extends Controller
      */
     public function downloadDataOnlySql(Request $request): BinaryFileResponse
     {
-        $dbName = $request->query('database', 'coachtim_lara427');
+        $dbName = $this->sanitizeDatabaseName($request);
         Artisan::call('db:export-mysql', ['--database' => $dbName, '--data-only' => true]);
 
         $filePath = database_path("{$dbName}_data_only.sql");
@@ -43,5 +44,11 @@ class DatabaseExportController extends Controller
         return response()->download($filePath, "{$dbName}_data_only.sql", [
             'Content-Type' => 'application/sql',
         ]);
+    }
+
+    private function sanitizeDatabaseName(Request $request): string
+    {
+        $rawDbName = (string) $request->query('database', 'coachtim_lara427');
+        return preg_replace('/[^a-zA-Z0-9_-]/', '', $rawDbName) ?: 'coachtim_lara427';
     }
 }

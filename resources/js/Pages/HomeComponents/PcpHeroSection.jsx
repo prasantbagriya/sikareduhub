@@ -1,20 +1,8 @@
 // @ts-nocheck
 import React, { useState, useEffect } from 'react';
-import { ArrowUpRight, Sparkles, TrendingUp, Trophy, BookOpen, Clock, Target, CheckCircle2 } from 'lucide-react';
+import { ArrowUpRight, Sparkles, TrendingUp, Trophy, BookOpen, Clock, Target, CheckCircle2, Star } from 'lucide-react';
 
 export default function PcpHeroSection() {
-    // Top Ticker Partner Badges (Clean White/Light Strip with Russian Purple Left Pill Badge)
-    const instituteLogos = [
-        { name: "AIIMS New Delhi", tag: "AIIMS", highlight: "AIR 1 • 720/720 Score" },
-        { name: "IIT Bombay", tag: "IIT-B", highlight: "AIR 225 Qualified" },
-        { name: "IIT Delhi", tag: "IIT-D", highlight: "AIR 469 • 99.9768 %tile" },
-        { name: "IIT Roorkee", tag: "IIT-R", highlight: "AIR 677 Qualified" },
-        { name: "IIT Kanpur", tag: "IIT-K", highlight: "AIR 779 Qualified" },
-        { name: "NTA NEET-UG", tag: "NEET", highlight: "1,000+ MBBS Selections" },
-        { name: "JEE Advanced", tag: "IIT-JEE", highlight: "Sikar Top Rank 2024" },
-        { name: "Prince Eduhub", tag: "PRINCE", highlight: "25+ Yrs Educational Legacy" }
-    ];
-
     // Dynamic Typewriter Phrases - Short & Punchy so it stays strictly on ONE LINE
     const typingPhrases = [
         "Vision.",
@@ -151,7 +139,7 @@ export default function PcpHeroSection() {
             y: 95,
             isPeak: true, // Apex Peak / Up
             title: "AIR 1 NEET (720/720)",
-            tag: "🏆 Historic AIR 1",
+            tag: "Historic AIR 1",
             subtitle: "Devesh Joshi • AIIMS New Delhi",
             thumb: "/uploads/pcp/theme_toppers/devesh_joshi_air1.jpg",
             isApex: true,
@@ -188,7 +176,7 @@ export default function PcpHeroSection() {
     return (
         <section 
             id="hero231" 
-            className="relative pt-0 pb-10 sm:pb-14 lg:pb-18 bg-gradient-to-b from-white via-[#faf7fe] to-white text-slate-900 overflow-hidden font-sans border-b border-purple-100/80 select-none"
+            className="relative pt-0 pb-10 sm:pb-14 lg:pb-18 bg-white text-slate-900 overflow-hidden font-sans select-none"
         >
             {/* Scoped Keyframes for Tickers, 3 Background LTR Marquee Rows & Milestone Card Transforms */}
             <style>{`
@@ -253,42 +241,6 @@ export default function PcpHeroSection() {
                     .wave-card-pos-5 { transform: translate(-102%, -25%); }
                 }
             `}</style>
-
-            {/* TOP TICKER STRIP: Brand Theme (Russian Purple Left Pill Badge on Crisp White/Light Bar) */}
-            <div className="w-full bg-[#f8fafc] border-b border-purple-100/90 py-1.5 sm:py-2 flex items-center overflow-hidden relative shadow-2xs z-30 select-none">
-                
-                {/* Left Pinned Badge: "Admission Open 2026-27 • NEET-UG & IIT-JEE Batches" */}
-                <div className="shrink-0 flex items-center gap-1.5 sm:gap-2 pl-3 sm:pl-4 pr-3.5 py-1 bg-[#2e0854] text-white text-[11px] sm:text-xs font-bold rounded-r-full shadow-none z-20">
-                    <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shrink-0" />
-                    <span className="whitespace-nowrap font-extrabold tracking-wide">
-                        Admission Open 2026-27 <span className="hidden sm:inline font-semibold opacity-90">• NEET-UG &amp; IIT-JEE Batches</span>
-                    </span>
-                </div>
-
-                {/* Gradient Fade Masks on sides */}
-                <div className="absolute left-[160px] sm:left-[350px] top-0 bottom-0 w-8 bg-gradient-to-r from-[#f8fafc] to-transparent pointer-events-none z-10" />
-                <div className="absolute right-0 top-0 bottom-0 w-10 bg-gradient-to-l from-[#f8fafc] to-transparent pointer-events-none z-10" />
-
-                {/* Continuous Infinite Scrolling Marquee Track in Front of the Badge */}
-                <div className="flex-1 overflow-hidden relative">
-                    <div className="animate-hero-marquee flex items-center whitespace-nowrap">
-                        {[...instituteLogos, ...instituteLogos].map((item, idx) => (
-                            <div 
-                                key={idx} 
-                                className="inline-flex items-center gap-2 mx-4 sm:mx-6 shrink-0 text-slate-800 text-xs sm:text-[13px] font-semibold"
-                            >
-                                <span className="w-1.5 h-1.5 rounded-full bg-[#5b40cf]" />
-                                <span className="px-2 py-0.5 rounded-md bg-[#2e0854]/10 text-[#2e0854] font-black text-[10.5px] uppercase tracking-wider">
-                                    {item.tag}
-                                </span>
-                                <span className="text-slate-900 font-bold">{item.name}</span>
-                                <span className="text-slate-500 font-normal text-[11px]">({item.highlight})</span>
-                            </div>
-                        ))}
-                    </div>
-                </div>
-
-            </div>
 
             {/* BACKGROUND: 3 ROWS OF STYLED IMAGE CARDS (CIRCLES & ROUNDED-2XL) SCROLLING LEFT-TO-RIGHT WITH LOW VISIBILITY */}
             {/* User Request: "jo image vala section tha na us me image card ki jo style hai us me sab me hi background me chalana hai aor 3 room me chale ga" */}
@@ -387,28 +339,16 @@ export default function PcpHeroSection() {
                 <div className="absolute inset-y-0 right-0 w-32 bg-gradient-to-l from-white to-transparent" />
             </div>
 
-            {/* Ambient Background Radial Glows */}
-            <div className="absolute inset-0 pointer-events-none overflow-hidden" aria-hidden="true">
-                <div className="absolute -top-20 left-1/4 w-[600px] h-[500px] bg-purple-200/20 rounded-full blur-[140px]" />
-                <div className="absolute top-1/3 right-10 w-[550px] h-[450px] bg-purple-100/30 rounded-full blur-[130px]" />
-            </div>
-
             {/* FOREGROUND MAIN STAGE */}
             <div className="relative z-10 w-full max-w-[1520px] mx-auto px-4 sm:px-6 lg:px-8 pt-2 sm:pt-3 lg:pt-4">
 
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center relative">
                     
-                    {/* 1. LEFT COLUMN (lg:col-span-5): Typography, Single-Line Typing Effect & CTAs */}
-                    <div className="lg:col-span-5 flex flex-col items-start text-left relative z-20">
+                    {/* 1. MAIN HERO CONTENT: Centered Presentation (Right Wave & Card hidden as per user request, data preserved) */}
+                    <div className="lg:col-span-12 max-w-4xl mx-auto flex flex-col items-center text-center relative z-20">
                         
-                        {/* Eyebrow Capsule */}
-                        <div className="reveal-scroll inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-purple-50 text-[#2e0854] text-xs sm:text-sm font-semibold border border-purple-200/80 mb-5 shadow-none">
-                            <Sparkles className="w-3.5 h-3.5 text-amber-500 shrink-0" />
-                            <span>Sikar's Premier Coaching Destination</span>
-                        </div>
-
                         {/* Large Headline with Strict Single-Line Typing Effect */}
-                        <h1 className="reveal-scroll text-3xl sm:text-4xl lg:text-[40px] xl:text-[44px] font-black tracking-normal text-slate-900 leading-snug sm:leading-tight mb-5">
+                        <h1 className="text-3xl sm:text-4xl lg:text-[44px] xl:text-[48px] font-black tracking-normal text-slate-900 leading-snug sm:leading-tight mb-5">
                             <span>Rankers Built With </span>
                             <span className="inline-block whitespace-nowrap text-transparent bg-clip-text bg-gradient-to-r from-[#2e0854] via-[#5b40cf] to-[#7c52c9] underline decoration-[#5b40cf]/30 underline-offset-8">
                                 {currentText || "\u00A0"}
@@ -417,17 +357,17 @@ export default function PcpHeroSection() {
                         </h1>
 
                         {/* Sub-headline Paragraph */}
-                        <p className="reveal-scroll text-sm sm:text-base text-slate-600 max-w-lg leading-relaxed font-normal mb-8">
+                        <p className="text-sm sm:text-base text-slate-600 max-w-2xl leading-relaxed font-normal mb-8">
                             Classroom excellence powered by Prince Eduhub's 25-year academic legacy. Producing All India Rank 1 in NEET and top percentiles in JEE with continuous 12-hour faculty doubt desks and residential mentorship.
                         </p>
 
                         {/* Brand Action Buttons: Strictly Parallel Row */}
-                        <div className="reveal-scroll flex flex-row items-center gap-2.5 sm:gap-3.5 w-full sm:w-auto mb-8">
+                        <div className="flex flex-row items-center justify-center gap-2.5 sm:gap-3.5 w-full sm:w-auto mb-8">
                             
                             {/* Primary Button: Apply for Admission */}
                             <a 
                                 href="/category/jee-coachings" 
-                                className="flex-1 sm:flex-initial relative inline-flex items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-7 py-2.5 sm:py-3 rounded-full overflow-hidden bg-[#2e0854] border border-[#2e0854] text-white font-bold text-xs sm:text-sm shadow-none transition-all group cursor-pointer text-center"
+                                className="flex-1 sm:flex-initial relative inline-flex items-center justify-center gap-1.5 sm:gap-2 px-5 sm:px-8 py-2.5 sm:py-3.5 rounded-xl overflow-hidden bg-[#2e0854] border border-[#2e0854] text-white font-bold text-xs sm:text-sm shadow-none transition-all group cursor-pointer text-center"
                             >
                                 <span className="absolute inset-0 w-full h-full bg-[#5b40cf] -translate-x-full group-hover:translate-x-0 transition-transform duration-500 ease-out pointer-events-none" />
                                 
@@ -441,7 +381,7 @@ export default function PcpHeroSection() {
                             {/* Secondary Button: Explore All Programs */}
                             <a 
                                 href="#services" 
-                                className="flex-1 sm:flex-initial relative inline-flex items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-6 py-2.5 sm:py-3 rounded-full bg-slate-100 hover:bg-purple-50 text-slate-900 hover:text-[#2e0854] font-bold text-xs sm:text-sm transition-all border border-slate-300/80 hover:border-purple-300 shadow-none cursor-pointer text-center"
+                                className="flex-1 sm:flex-initial relative inline-flex items-center justify-center gap-1.5 sm:gap-2 px-4 sm:px-7 py-2.5 sm:py-3.5 rounded-xl bg-slate-100 hover:bg-purple-50 text-slate-900 hover:text-[#2e0854] font-bold text-xs sm:text-sm transition-all border border-slate-300/80 hover:border-purple-300 shadow-none cursor-pointer text-center"
                             >
                                 <span className="sm:hidden">All Programs</span>
                                 <span className="hidden sm:inline">Explore All Programs</span>
@@ -450,8 +390,8 @@ export default function PcpHeroSection() {
 
                         </div>
 
-                        {/* Social Proof Avatars & Reviews (Wave Line starts right next to here) */}
-                        <div className="reveal-scroll flex items-center gap-3.5 pt-6 border-t border-purple-100/80 w-full relative">
+                        {/* Social Proof Avatars & Reviews */}
+                        <div className="flex items-center justify-center gap-3.5 pt-6 border-t border-purple-100/80 w-full max-w-xl mx-auto">
                             <div className="flex -space-x-2.5 overflow-hidden">
                                 <img src="/uploads/pcp/theme_toppers/devesh_joshi.jpg" alt="Devesh Joshi AIR 1" width="40" height="40" loading="lazy" decoding="async" className="w-10 h-10 rounded-full border-2 border-white object-cover shadow-2xs" />
                                 <img src="/uploads/pcp/theme_toppers/vivek_gupta.jpg" alt="Vivek Gupta AIR 225" width="40" height="40" loading="lazy" decoding="async" className="w-10 h-10 rounded-full border-2 border-white object-cover shadow-2xs" />
@@ -460,25 +400,23 @@ export default function PcpHeroSection() {
                                     AIR 1
                                 </div>
                             </div>
-                            <div>
+                            <div className="text-left">
                                 <p className="font-extrabold text-slate-900 text-xs sm:text-sm leading-tight">1,000+ MBBS &amp; IIT Selections</p>
-                                <p className="text-slate-500 text-[11px] mt-0.5 font-medium flex items-center gap-1">
-                                    <span className="flex text-amber-400 text-xs">★★★★★</span>
+                                <p className="text-slate-500 text-[11px] mt-0.5 font-medium flex items-center gap-1.5">
+                                    <span className="flex text-amber-400 gap-0.5">
+                                        {[...Array(5)].map((_, i) => (
+                                            <Star key={i} className="w-3 h-3 fill-amber-400 text-amber-400" />
+                                        ))}
+                                    </span>
                                     <span>4.6/5 Overall Rating (1,315+ Reviews)</span>
                                 </p>
                             </div>
-
-                            {/* Aesthetic Flow Connector into Wave Trajectory */}
-                            <div className="hidden lg:block absolute -right-6 top-1/2 w-8 h-[2px] bg-gradient-to-r from-purple-400 to-transparent pointer-events-none" />
                         </div>
 
                     </div>
 
-                    {/* 2. RIGHT STAGE (lg:col-span-7): SEQUENTIAL WAVE TRAJECTORY GRAPHIC */}
-                    {/* User Requests:
-                        - "aor yahi same chage us ke side me same tarike se destopm me dik ni cahye aage se aage bhud [build] hota rana chaye aor destiom me bhi jarni tyme me dike"
-                        - "mobile me pura chat nahi dike ga sat me jis per hight hoga vahi aaye ga weve me"
-                    */}
+                    {/* 2. RIGHT STAGE: Wave Line & Achievement Card (Hidden as requested, data 100% preserved) */}
+                    {false && (
                     <div 
                         className="lg:col-span-7 relative z-20 flex flex-col justify-center select-none pt-4 lg:pt-0"
                     >
@@ -615,8 +553,8 @@ export default function PcpHeroSection() {
                                 })}
                             </svg>
 
-                            {/* Desktop Single-Focus Achievement Card (ONLY active milestone shown, ZERO clutter, same as mobile) */}
-                            {waveMilestones.map((node) => {
+                            {/* Desktop Single-Focus Achievement Card (Hidden as per user request, data preserved) */}
+                            {false && waveMilestones.map((node) => {
                                 const isActive = activeStep === node.id;
                                 const isPeak = node.isPeak;
 
@@ -801,7 +739,8 @@ export default function PcpHeroSection() {
                                 </g>
                             </svg>
 
-                            {/* Single Highlighted Achievement Card on Mobile (Above wave if Peak, Below wave if Trough) */}
+                            {/* Single Highlighted Achievement Card on Mobile (Hidden as per user request, data preserved) */}
+                            {false && (
                             <div 
                                 className="absolute z-30 transition-all duration-500 ease-out cursor-pointer w-[92%] max-w-[320px]"
                                 style={{
@@ -877,10 +816,12 @@ export default function PcpHeroSection() {
                                     }`} 
                                 />
                             </div>
+                            )}
 
                         </div>
 
                     </div>
+                    )}
 
                 </div>
 

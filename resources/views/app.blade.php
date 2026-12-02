@@ -346,8 +346,9 @@
                         <h1 style="font-size: clamp(2rem, 4vw, 2.75rem); font-weight: 800; line-height: 1.2; margin-bottom: 24px; color: #0f172a;">{{ $staticTitle }}</h1>
                         <div style="height: 1px; width: 100%; background: #e2e8f0; margin-bottom: 32px;"></div>
                     </div>
-                @elseif ((['component'] ?? '') === 'Reviews/Index')
-                    <div class="skeleton-loader" style="padding: 20px; max-width: 900px; margin: 0 auto; margin-top: 100px;">
+                @elseif (($page['component'] ?? '') === 'Reviews/Index')
+                    <div class="lite-reviews-container" style="padding: 20px; max-width: 900px; margin: 0 auto; margin-top: 100px;">
+                        <h1 style="font-size: 2.25rem; font-weight: 800; color: #0f172a; margin-bottom: 16px;">Trust What You Buy.</h1>
                         <div class="skeleton-item" style="height: 48px; width: 60%; margin-bottom: 24px;"></div>
                         <div class="skeleton-item" style="height: 20px; width: 80%; margin-bottom: 40px; border-radius: 4px;"></div>
                     </div>

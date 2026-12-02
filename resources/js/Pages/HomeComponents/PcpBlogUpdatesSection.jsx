@@ -22,12 +22,6 @@ export default function PcpBlogUpdatesSection() {
 
     const featuredStories = [
         {
-            id: 1,
-            image: '/uploads/pcp/pcp_banner_canva.png',
-            fit: 'object-contain bg-[#1c0333]',
-            link: '/contact'
-        },
-        {
             id: 2,
             image: '/uploads/pcp/pcp_sikar_campus_square.png',
             fit: 'object-cover object-center',
@@ -100,8 +94,8 @@ export default function PcpBlogUpdatesSection() {
         {
             id: 'b1',
             category: 'EXAM ALERT',
-            badgeClass: 'bg-rose-50 text-rose-800 border-rose-200 ring-rose-500/10',
-            dotColor: 'bg-rose-500',
+            badgeClass: 'bg-amber-50 text-amber-900 border-amber-200 ring-amber-500/10',
+            dotColor: 'bg-amber-500',
             time: '12 mins ago',
             title: 'NTA NEET-UG 2026 Advisory Released',
             desc: 'Official notification on category certificate deadlines (OBC-NCL / EWS) and document upload specifications. Download PCP guidance checklist.',
@@ -190,8 +184,12 @@ export default function PcpBlogUpdatesSection() {
         <section 
             id="pcp-intelligence-newsroom"
             style={{ contentVisibility: 'visible', contain: 'none' }}
-            className="w-full relative py-6 sm:py-8 lg:py-10 bg-gradient-to-b from-[#faf7fe] via-white to-[#faf7fe] border-b border-purple-100/70 overflow-hidden"
+            className="w-full relative py-6 sm:py-8 lg:py-10 bg-gradient-to-b from-[#250645] via-[#2e0854] to-[#1c0333] text-white overflow-hidden shadow-[inset_0_1px_0_0_rgba(255,255,255,0.08)]"
         >
+            {/* Ambient Lighting */}
+            <div className="absolute top-0 right-1/4 w-[600px] h-[350px] bg-purple-600/20 rounded-full blur-3xl pointer-events-none" />
+            <div className="absolute bottom-0 left-10 w-[500px] h-[300px] bg-amber-400/10 rounded-full blur-3xl pointer-events-none" />
+
             {/* Embedded Marquee Animation CSS with hover-pause */}
             <style>{`
                 @keyframes pulseTickerUp {
@@ -207,32 +205,20 @@ export default function PcpBlogUpdatesSection() {
                 }
             `}</style>
 
-            {/* Subtle background ambient purple and amber glow */}
-            <div className="absolute inset-0 pointer-events-none overflow-hidden" aria-hidden="true">
-                <div className="absolute top-10 left-1/4 w-[420px] h-[320px] bg-purple-200/20 rounded-full blur-[110px]" />
-                <div className="absolute bottom-10 right-10 w-[460px] h-[340px] bg-amber-100/25 rounded-full blur-[120px]" />
-            </div>
-
-            <div className="w-full max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12 relative z-10">
+            <div className="w-full max-w-[1520px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
                 
                 {/* ================================================================= */}
                 {/* 1. SECTION HEADER: Compact Margins & Tight Vertical Spacing       */}
                 {/* ================================================================= */}
                 <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-4 sm:mb-5">
                     <div className="max-w-4xl">
-                        {/* Eyebrow badge */}
-                        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-100/70 border border-purple-200 text-purple-900 text-xs font-bold tracking-wide uppercase shadow-2xs mb-2">
-                            <Sparkles className="w-3.5 h-3.5 text-[#5b40cf]" />
-                            <span>PCP Academic Newsroom & Live Updates</span>
-                        </div>
-                        
                         {/* Heading */}
-                        <h2 className="text-2xl sm:text-3xl lg:text-4xl xl:text-[38px] font-extrabold text-[#2e0854] tracking-tight leading-tight">
-                            Educational Insights &amp; <span className="bg-gradient-to-r from-[#5b40cf] via-[#7c3aed] to-[#f59e0b] bg-clip-text text-transparent">Live Campus Pulse</span>
+                        <h2 className="text-2xl sm:text-3xl lg:text-4xl xl:text-[38px] font-extrabold text-white tracking-tight leading-tight">
+                            Educational Insights &amp; <span className="bg-gradient-to-r from-amber-300 via-amber-200 to-amber-400 bg-clip-text text-transparent">Live Campus Pulse</span>
                         </h2>
                         
                         {/* Subtitle */}
-                        <p className="mt-1.5 text-xs sm:text-sm lg:text-[14.5px] text-slate-600 leading-relaxed font-normal max-w-3xl">
+                        <p className="mt-1.5 text-xs sm:text-sm lg:text-[14.5px] text-purple-100/90 leading-relaxed font-normal max-w-3xl">
                             Explore in-depth ranker preparation blueprints and academic guides on the left, while tracking continuous real-time exam circulars, admission alerts, and scholarship schedules on the right.
                         </p>
                     </div>
@@ -241,10 +227,10 @@ export default function PcpBlogUpdatesSection() {
                     <div className="shrink-0 flex items-center gap-3">
                         <a 
                             href="/blog" 
-                            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white border border-purple-200 text-[#3b1165] font-semibold text-xs sm:text-sm hover:bg-[#3b1165] hover:text-white hover:border-[#3b1165] shadow-2xs transition-all duration-200 group"
+                            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/10 backdrop-blur-md border border-white/20 text-white font-semibold text-xs sm:text-sm hover:bg-white/20 shadow-2xs transition-all duration-200 group"
                         >
                             <span>Browse All 48+ Articles &amp; Updates</span>
-                            <ArrowRight className="w-4 h-4 text-[#5b40cf] group-hover:text-white group-hover:translate-x-1 transition-transform" />
+                            <ArrowRight className="w-4 h-4 text-amber-300 group-hover:translate-x-1 transition-transform" />
                         </a>
                     </div>
                 </div>

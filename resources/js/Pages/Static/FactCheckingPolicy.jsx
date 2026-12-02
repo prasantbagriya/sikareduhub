@@ -1,79 +1,82 @@
 import React from 'react';
-import { Head, Link } from '@inertiajs/react';
+import { Head } from '@inertiajs/react';
 import GlobalNavbar from '../../NextComponents/GlobalNavbar';
 import BlogFooter from '../../NextComponents/BlogFooter';
-import { CheckCheck, Sparkles, ShieldCheck } from 'lucide-react';
 
 export default function FactCheckingPolicy() {
     return (
-        <div className="bg-[#faf7fe] dark:bg-[#070d1e] min-h-screen flex flex-col font-sans selection:bg-purple-800 selection:text-white">
+        <div className="bg-white min-h-screen flex flex-col">
             <Head>
-                <title>Fact-Checking Policy | Sikar Education Hub</title>
-                <meta name="description" content="Learn how Sikar Education Hub validates coaching results, faculty claims, fee structures, and campus facilities across Sikar institutes." />
+                <title>Sikar Education Hub Fact-Checking Standards | Verification & Accuracy</title>
+                <meta name="description" content="Understand the fact-checking standards used by Sikar Education Hub to review claims, verify sources, improve accuracy, and correct published information." />
+                <meta name="keywords" content="Sikar Education Hub fact checking policy, how we verify sikareducationhub.com, correction policy education blog Sikar, accuracy standards coaching guides, fact verification process sikareducationhub.com, reliable education information Sikar, Fact checking policy Sikar Education Hub, how we verify facts Sikar" />
+                <meta property="og:title" content="Sikar Education Hub Fact-Checking Standards | Verification & Accuracy" />
+                <meta property="og:description" content="This page explains how Sikar Education Hub checks facts, handles corrections, and maintains accuracy in all articles about coaching, schools, and education in Sikar." />
+                <meta name="twitter:title" content="Fact-Checking Standards of Sikar Education Hub" />
+                <meta name="twitter:description" content="See how Sikar Education Hub verifies information. Our fact‑checking policy covers verification steps, corrections, and our commitment to accurate, trustworthy education content" />
             </Head>
             <GlobalNavbar />
-
-            {/* PCP Hero Header */}
-            <section className="relative pt-12 pb-20 md:pt-16 md:pb-24 bg-gradient-to-b from-[#2e0854] via-[#240642] to-[#120326] text-white overflow-hidden">
-                <div className="absolute top-1/4 -left-20 w-[450px] h-[450px] bg-[#5b40cf]/25 rounded-full blur-[140px] pointer-events-none" />
-                <div className="absolute top-1/3 -right-20 w-[400px] h-[400px] bg-purple-600/20 rounded-full blur-[130px] pointer-events-none" />
-
-                <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
-                    <div className="inline-flex items-center gap-2 text-xs font-semibold text-purple-200/80 mb-5 bg-white/5 border border-white/10 px-3.5 py-1.5 rounded-full backdrop-blur-md">
-                        <Link href="/" className="hover:text-amber-300 transition-colors">Home</Link>
-                        <span>›</span>
-                        <span className="text-amber-300 font-bold">Fact-Checking Policy</span>
-                    </div>
-
-                    <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/10 backdrop-blur-md border border-white/15 text-amber-300 text-xs font-black uppercase tracking-widest mb-4">
-                        <ShieldCheck className="w-3.5 h-3.5 text-amber-400" />
-                        <span>VERIFICATION &amp; AUTHENTICITY</span>
-                    </div>
-
-                    <h1 className="text-3xl sm:text-5xl font-black text-white tracking-normal leading-snug sm:leading-tight mb-3">
-                        Fact-Checking Policy
-                    </h1>
-
-                    <p className="text-purple-100/80 text-xs sm:text-sm font-medium">
-                        Last Updated: September 2026 • 100% Verified Education Data
-                    </p>
-                </div>
-            </section>
-
-            {/* Content Container */}
-            <main className="max-w-4xl mx-auto w-full px-4 sm:px-6 lg:px-8 -mt-10 sm:-mt-12 mb-20 relative z-20 flex-grow">
-                <div className="bg-white dark:bg-[#0c1428] rounded-3xl border border-purple-100/90 dark:border-slate-800 shadow-xl shadow-purple-950/5 p-6 sm:p-12 text-slate-700 dark:text-slate-300 leading-relaxed space-y-6 text-sm sm:text-base">
+            <main className="w-full px-[25px] pt-4 md:pt-6 pb-8 flex-grow">
+                <h1 className="text-4xl font-bold mb-8">Fact-Checking Policy</h1>
+                <div className="prose max-w-none text-gray-700 space-y-4 pb-12">
+                    <p>Last Updated: September 2026</p>
                     
-                    <div className="p-4 rounded-2xl bg-purple-50 dark:bg-purple-950/40 border border-purple-200/80 dark:border-purple-800 text-xs sm:text-sm text-[#2e0854] dark:text-purple-200 font-medium">
-                        Our research team strictly verifies all published information against primary sources before releasing articles and institute comparison guides.
-                    </div>
-
-                    <h2 className="text-xl sm:text-2xl font-black text-[#2e0854] dark:text-white pt-4 border-t border-purple-100 dark:border-slate-800">
-                        1. Verification Methodology
-                    </h2>
+                    <h2 className="text-2xl font-bold mt-8 mb-4">1. Our Commitment to Accuracy</h2>
+                    <p>sikareducationhub.com is committed to providing accurate, reliable, and up-to-date information about coaching institutes in Sikar, Rajasthan, including their courses, fees, faculty, results, facilities, and contact details. We understand that students and parents rely on this information to make important academic decisions, and we take this responsibility seriously.</p>
+                    
+                    <h2 className="text-2xl font-bold mt-8 mb-4">2. Sources of Information</h2>
+                    <p>Information published on this website is compiled from the following sources:</p>
                     <ul className="list-disc pl-6 space-y-2">
-                        <li><strong>Topper &amp; Rank Claims:</strong> Cross-verified with official NTA NEET and NTA JEE Advanced merit rolls and authentic scorecard verification.</li>
-                        <li><strong>Fee Schedules:</strong> Authenticated through official prospectus releases and direct admissions desk confirmation.</li>
-                        <li><strong>Hostel &amp; Mess Hygiene:</strong> Documented via physical campus visits, CCTV security audits, and mechanized steam kitchen checks.</li>
+                        <li>Official websites, brochures, and prospectuses of coaching institutes</li>
+                        <li>Direct communication with institute representatives (phone, email, or in-person visits)</li>
+                        <li>Publicly available exam results (JEE, NEET, and other competitive exam boards)</li>
+                        <li>Verified social media pages and official YouTube channels of institutes</li>
+                        <li>Google Business listings and publicly visible reviews</li>
+                        <li>Site visits and physical verification of infrastructure, where applicable</li>
                     </ul>
 
-                    <h2 className="text-xl sm:text-2xl font-black text-[#2e0854] dark:text-white pt-4 border-t border-purple-100 dark:border-slate-800">
-                        2. Multi-Step Review Process
-                    </h2>
-                    <p>
-                        Every educational guide undergoes a two-tier review: first by an educational research journalist, followed by senior academic mentors familiar with Sikar's coaching ecosystem.
-                    </p>
+                    <h2 className="text-2xl font-bold mt-8 mb-4">3. Verification Process</h2>
+                    <p>Before any information is published or updated on our platform, we follow this verification process:</p>
+                    <ul className="list-disc pl-6 space-y-2">
+                        <li><strong>Cross-referencing:</strong> Fee structures, addresses, and course details are cross-checked against at least two independent sources (e.g., the institute's own website and direct confirmation via phone/email).</li>
+                        <li><strong>Results verification:</strong> Topper names, All India Ranks (AIR), and selection numbers are verified against official exam board results or institute-issued result sheets, wherever publicly accessible. We do not fabricate or estimate rank data.</li>
+                        <li><strong>Contact information:</strong> Phone numbers, addresses, and website links are tested/validated periodically to ensure they are active and correct.</li>
+                        <li><strong>Ratings and reviews:</strong> Star ratings sourced from third-party platforms (e.g., Google) are attributed to their original source and are not altered or inflated by our editorial team.</li>
+                    </ul>
 
-                    <h2 className="text-xl sm:text-2xl font-black text-[#2e0854] dark:text-white pt-4 border-t border-purple-100 dark:border-slate-800">
-                        3. Corrections Protocol
-                    </h2>
-                    <p>
-                        If you believe any data point published on our platform requires factual rectification, please submit supporting documentation to <a href="mailto:info@sikareducationhub.com" className="text-[#5b40cf] font-semibold hover:underline">info@sikareducationhub.com</a>. Our team investigates and rectifies verified errors within 24 hours.
-                    </p>
+                    <h2 className="text-2xl font-bold mt-8 mb-4">4. Timeliness of Data</h2>
+                    <ul className="list-disc pl-6 space-y-2">
+                        <li>Fee structures, course details, and facility information are reviewed and updated at least once per academic session, or sooner if an institute notifies us of a change.</li>
+                        <li>Result and topper data is updated after each major exam result declaration (JEE, NEET, etc.).</li>
+                        <li>Any information that cannot be verified within a reasonable timeframe is either removed or clearly marked as &quot;unverified&quot; or &quot;pending confirmation.&quot;</li>
+                    </ul>
 
+                    <h2 className="text-2xl font-bold mt-8 mb-4">5. Corrections Policy</h2>
+                    <p>We recognize that errors can occur despite our best efforts. If you are a student, parent, or an institute representative and believe any information on our website is inaccurate, outdated, or misleading:</p>
+                    <ul className="list-disc pl-6 space-y-2">
+                        <li>You may report it via our Contact Us page or the official email/phone number listed on our Contact page.</li>
+                        <li>Please include the specific page URL, the incorrect information, and (where possible) supporting evidence for the correction.</li>
+                        <li>We aim to review and respond to correction requests within 3–5 business days.</li>
+                        <li>Verified corrections are updated promptly, and where relevant, we note the date of the correction.</li>
+                    </ul>
+
+                    <h2 className="text-2xl font-bold mt-8 mb-4">6. Institute-Submitted Information</h2>
+                    <p>Where information is submitted directly by a coaching institute (e.g., through a listing request or callback form), we clearly disclose this and independently verify key claims (such as results, fees, and facilities) before publishing, rather than publishing promotional claims as-is.</p>
+
+                    <h2 className="text-2xl font-bold mt-8 mb-4">7. Disclaimers</h2>
+                    <ul className="list-disc pl-6 space-y-2">
+                        <li>Selection ratios, ranks, and results are presented as reported/verified at the time of publishing and are subject to change as institutes release updated data.</li>
+                        <li>sikareducationhub.com does not guarantee admission outcomes, fee stability, or institute performance in future academic sessions.</li>
+                        <li>Sponsored listings or partnerships (if any) are clearly labeled as such and do not influence the accuracy of factual information presented.</li>
+                    </ul>
+
+                    <h2 className="text-2xl font-bold mt-8 mb-4">8. Editorial Independence</h2>
+                    <p>Our fact-checking and content teams operate independently of any advertising or partnership arrangements. No institute can pay to have inaccurate or unverifiable claims published on our platform.</p>
+
+                    <h2 className="text-2xl font-bold mt-8 mb-4">9. Contact for Fact-Checking Queries</h2>
+                    <p>For any concerns regarding the accuracy of content on this website, please reach out via the contact details listed on our Contact Us page.</p>
                 </div>
             </main>
-
             <BlogFooter />
         </div>
     );

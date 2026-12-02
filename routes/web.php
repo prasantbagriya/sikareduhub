@@ -27,11 +27,16 @@ Route::get('/api/pcp/reviews', function () {
 })->name('api.pcp.reviews');
 
 Route::get('/sitemap.xml', [\App\Http\Controllers\SitemapController::class, 'index'])->name('sitemap.index');
+Route::get('/sitemap_index.xml', [\App\Http\Controllers\SitemapController::class, 'index'])->name('sitemap.sitemap_index');
+Route::get('/sitemaps.xml', [\App\Http\Controllers\SitemapController::class, 'index']);
 Route::get('/sitemap/pages.xml', [\App\Http\Controllers\SitemapController::class, 'pages'])->name('sitemap.pages');
 Route::get('/sitemap/posts.xml', [\App\Http\Controllers\SitemapController::class, 'blogPosts'])->name('sitemap.posts');
+Route::get('/sitemap/community-posts.xml', [\App\Http\Controllers\SitemapController::class, 'communityPosts'])->name('sitemap.community_posts');
 Route::get('/sitemap/categories.xml', [\App\Http\Controllers\SitemapController::class, 'categories'])->name('sitemap.categories');
+Route::get('/sitemap/communities.xml', [\App\Http\Controllers\SitemapController::class, 'communities'])->name('sitemap.communities');
 Route::get('/sitemap/authors.xml', [\App\Http\Controllers\SitemapController::class, 'authors'])->name('sitemap.authors');
 Route::get('/sitemap/stories.xml', [\App\Http\Controllers\SitemapController::class, 'stories'])->name('sitemap.stories');
+Route::get('/sitemap/businesses.xml', [\App\Http\Controllers\SitemapController::class, 'businesses'])->name('sitemap.businesses');
 Route::get('/news-sitemap.xml', [\App\Http\Controllers\NewsSitemapController::class, 'index'])->name('sitemap.news');
 Route::get('/ads.txt', function () {
     return response("google.com, pub-1798439945710344, DIRECT, f08c47fec0942fa0\n", 200, [
@@ -96,6 +101,73 @@ Route::get('/privacy', [\App\Http\Controllers\PageController::class, 'privacy'])
 Route::get('/terms', [\App\Http\Controllers\PageController::class, 'terms'])->name('page.terms')->middleware('cacheResponse:86400');
 Route::get('/search', [\App\Http\Controllers\SearchController::class, 'index'])->name('search.index');
 
+// Community & Forum Feed Routes
+Route::get('/feed', [\App\Http\Controllers\CommunityController::class, 'feed'])->name('feed');
+Route::get('/r/{name}/feed.xml', [\App\Http\Controllers\RssController::class, 'communityFeed'])->name('community.rss');
+Route::get('/r/{community}/comments/{post}/{slug?}', [\App\Http\Controllers\PostController::class, 'show'])->name('post.show');
+
+Route::middleware('auth')->group(function () {
+    Route::get('/community/create', [\App\Http\Controllers\CommunityController::class, 'create'])->name('community.create');
+    Route::post('/community', [\App\Http\Controllers\CommunityController::class, 'store'])->name('community.store');
+    Route::post('/community/{community}/join', [\App\Http\Controllers\CommunityController::class, 'join'])->name('community.join');
+    Route::get('/community/{community:name}/edit', [\App\Http\Controllers\CommunityController::class, 'edit'])->name('community.edit');
+    Route::post('/community/{community:name}/update', [\App\Http\Controllers\CommunityController::class, 'update'])->name('community.update');
+    Route::get('/community/{community:name}/modqueue', [\App\Http\Controllers\CommunityController::class, 'modqueue'])->name('community.modqueue');
+    Route::post('/reports/{report}/approve', [\App\Http\Controllers\CommunityController::class, 'approveReport'])->name('reports.approve');
+    Route::post('/reports/{report}/remove', [\App\Http\Controllers\CommunityController::class, 'removeReport'])->name('reports.remove');
+
+    Route::get('/posts/create', [\App\Http\Controllers\PostController::class, 'create'])->name('post.create');
+    Route::post('/posts', [\App\Http\Controllers\PostController::class, 'store'])->name('post.store')->middleware('throttle:10,1');
+    Route::put('/posts/{post}', [\App\Http\Controllers\PostController::class, 'update'])->name('post.update');
+    Route::delete('/posts/{post}', [\App\Http\Controllers\PostController::class, 'destroy'])->name('post.destroy');
+    Route::post('/posts/{post}/save', [\App\Http\Controllers\PostController::class, 'toggleSave'])->name('post.save');
+    Route::post('/posts/upload-image', [\App\Http\Controllers\PostController::class, 'uploadImage'])->name('post.upload_image');
+    Route::post('/posts/{post}/comments', [\App\Http\Controllers\PostController::class, 'storeComment'])->name('post.comment.store')->middleware('throttle:20,1');
+    Route::post('/comments/{comment}/pin', [\App\Http\Controllers\PostController::class, 'togglePin'])->name('comment.pin');
+
+    Route::post('/vote', [\App\Http\Controllers\VoteController::class, 'vote'])->name('vote');
+    Route::post('/reports', [\App\Http\Controllers\ReportController::class, 'store'])->name('reports.store')->middleware('throttle:20,1');
+
+    Route::get('/businesses/create', function () {
+        return Inertia::render('Business/Create');
+    })->name('businesses.create');
+
+    Route::get('/businesses/{slugOrId}/edit', function ($slugOrId) {
+        $business = \App\Models\Business::where('slug', $slugOrId)->orWhere('id', $slugOrId)->firstOrFail();
+        $user = auth()->user();
+        $isAdmin = $user && ($user->role === 'super_admin' || $user->role === 'admin' || $user->is_admin);
+        if (!$isAdmin && $business->user_id !== $user->id) {
+            abort(403, 'Unauthorized');
+        }
+        return Inertia::render('Business/Edit', ['business' => $business]);
+    })->name('businesses.edit');
+});
+
+Route::get('/community/{name}', [\App\Http\Controllers\CommunityController::class, 'show'])->name('community.show');
+Route::get('/r/{name}', [\App\Http\Controllers\CommunityController::class, 'show'])->name('r.show');
+
+// Verified Business Directory & Reviews Routes
+Route::get('/reviews', function () {
+    return redirect('/business', 301);
+});
+Route::get('/business', [\App\Http\Controllers\ReviewPageController::class, 'index'])->name('reviews.index');
+Route::get('/business/{category}', [\App\Http\Controllers\ReviewPageController::class, 'category'])->name('reviews.category');
+Route::get('/business/{category}/{business}', [\App\Http\Controllers\ReviewPageController::class, 'business'])->name('reviews.business');
+
+// Public & Authenticated Business/Review APIs
+Route::get('/api/businesses', [\App\Http\Controllers\Api\BusinessController::class, 'index']);
+Route::get('/api/businesses/categories', [\App\Http\Controllers\Api\BusinessController::class, 'getCategories']);
+Route::get('/api/businesses/{slugOrId}', [\App\Http\Controllers\Api\BusinessController::class, 'show']);
+Route::get('/api/businesses/{businessIdentifier}/reviews', [\App\Http\Controllers\Api\ReviewController::class, 'index']);
+
+Route::middleware('auth')->group(function () {
+    Route::post('/api/businesses', [\App\Http\Controllers\Api\BusinessController::class, 'store']);
+    Route::post('/api/businesses/{id}', [\App\Http\Controllers\Api\BusinessController::class, 'update']);
+    Route::post('/api/reviews', [\App\Http\Controllers\Api\ReviewController::class, 'store'])->middleware('throttle:10,1');
+    Route::post('/api/reviews/{id}/vote', [\App\Http\Controllers\Api\ReviewController::class, 'vote']);
+    Route::post('/api/reviews/{id}/reply', [\App\Http\Controllers\Api\ReviewController::class, 'reply']);
+});
+
 
 
 // Admin Routes (Protected by Auth and Admin middleware)
@@ -103,6 +175,16 @@ Route::middleware(['auth', 'admin'])->group(function () {
     Route::get('/admin', [\App\Http\Controllers\Admin\DashboardController::class, 'index'])->name('admin.index');
     Route::get('/admin/database/export-sql', [\App\Http\Controllers\Admin\DatabaseExportController::class, 'downloadFullSql'])->name('admin.database.export-sql');
     Route::get('/admin/database/export-data-sql', [\App\Http\Controllers\Admin\DatabaseExportController::class, 'downloadDataOnlySql'])->name('admin.database.export-data-sql');
+    Route::get('/admin/export-seo', function () {
+        \Illuminate\Support\Facades\Artisan::call('export:seo');
+        $filePath = base_path('blog_posts_seo_export.csv');
+        if (!file_exists($filePath)) {
+            abort(404, 'SEO export file could not be generated.');
+        }
+        return response()->download($filePath, 'blog_posts_seo_export.csv', [
+            'Content-Type' => 'text/csv; charset=UTF-8',
+        ]);
+    })->name('admin.export-seo');
     Route::redirect('/admin/posts', '/admin');
     Route::get('/admin/posts/new', [\App\Http\Controllers\Admin\PostController::class, 'create'])->name('admin.posts.new');
     Route::get('/admin/posts/edit/{id}', [\App\Http\Controllers\Admin\PostController::class, 'edit'])->name('admin.posts.edit');
@@ -110,6 +192,7 @@ Route::middleware(['auth', 'admin'])->group(function () {
     Route::post('/api/admin/ai/research-post', [\App\Http\Controllers\Api\Admin\AiBlogResearchController::class, 'researchAndGenerate']);
     Route::post('/api/admin/ai/expand-section', [\App\Http\Controllers\Api\Admin\AiBlogResearchController::class, 'expandSection']);
     Route::post('/api/admin/ai/scrape-url', [\App\Http\Controllers\Api\Admin\AiBlogResearchController::class, 'scrapeUrl']);
+    Route::post('/api/admin/seo-audit', [\App\Http\Controllers\Api\Admin\AiBlogResearchController::class, 'seoAudit']);
     Route::get('/api/admin/posts', [\App\Http\Controllers\Api\AdminApiController::class, 'getPosts']);
     Route::post('/api/admin/upload', [\App\Http\Controllers\Api\Admin\MediaController::class, 'uploadMedia']);
     Route::post('/api/admin/upload-category', [\App\Http\Controllers\Api\Admin\MediaController::class, 'uploadCategoryImage']);
@@ -169,6 +252,21 @@ Route::middleware(['auth', 'admin'])->group(function () {
     })->name('admin.stories.edit');
     
     Route::get('/admin/media', function () { return \Inertia\Inertia::render('Admin/Media/Index'); })->name('admin.media');
+    Route::get('/admin/community-posts', function () { return \Inertia\Inertia::render('Admin/CommunityPosts/Index'); })->name('admin.community-posts');
+    Route::get('/admin/communities', function () { return \Inertia\Inertia::render('Admin/Communities/Index'); })->name('admin.communities');
+    Route::get('/admin/communities/edit/{id}', function ($id) {
+        $community = \App\Models\Community::find($id);
+        if (!$community) abort(404, 'Community not found');
+        return \Inertia\Inertia::render('Admin/Communities/Edit', ['community' => $community]);
+    })->name('admin.communities.edit');
+    Route::get('/admin/businesses', function () { return \Inertia\Inertia::render('Admin/Businesses/Index'); })->name('admin.businesses');
+
+    Route::get('/api/admin/community-posts', [\App\Http\Controllers\Api\AdminApiController::class, 'getCommunityPosts']);
+    Route::get('/api/admin/communities', [\App\Http\Controllers\Api\AdminApiController::class, 'getCommunities']);
+    Route::post('/api/admin/communities', [\App\Http\Controllers\Api\AdminApiController::class, 'storeCommunity']);
+    Route::delete('/api/admin/communities', [\App\Http\Controllers\Api\AdminApiController::class, 'deleteCommunity']);
+    Route::get('/api/admin/businesses', [\App\Http\Controllers\Api\AdminApiController::class, 'getBusinesses']);
+    Route::delete('/api/admin/businesses', [\App\Http\Controllers\Api\AdminApiController::class, 'deleteBusiness']);
     Route::get('/admin/seo-audit', function () { return \Inertia\Inertia::render('Admin/SeoAudit/Index'); })->name('admin.seo');
     Route::get('/admin/slider', function () { return \Inertia\Inertia::render('Admin/Settings/Slider'); })->name('admin.slider');
     Route::get('/admin/navigation', function () { return \Inertia\Inertia::render('Admin/Settings/Navigation'); })->name('admin.navigation');
@@ -371,9 +469,9 @@ $dbUpgradeRunner = function () {
         if (request()->input('action') === 'switch_mysql') {
             $mHost = trim(request()->input('db_host', '127.0.0.1'));
             $mPort = trim(request()->input('db_port', '3306'));
-            $mDb   = trim(request()->input('db_database', 'coachtim_lara172'));
-            $mUser = trim(request()->input('db_username', 'coachtim_lara172'));
-            $mPass = request()->input('db_password', '2vY1Sp)a!4');
+            $mDb   = trim(request()->input('db_database', config('database.connections.mysql.database', '')));
+            $mUser = trim(request()->input('db_username', config('database.connections.mysql.username', '')));
+            $mPass = (string) request()->input('db_password', '');
 
             try {
                 $testPdo = new \PDO("mysql:host={$mHost};port={$mPort};dbname={$mDb};charset=utf8mb4", $mUser, $mPass, [
@@ -660,6 +758,14 @@ Route::prefix('api/ai')->middleware(['auth', 'throttle:30,1'])->group(function (
     Route::post('/research-post', [\App\Http\Controllers\Api\Admin\AiBlogResearchController::class, 'researchAndGenerate'])->middleware('admin');
     Route::post('/expand-section', [\App\Http\Controllers\Api\Admin\AiBlogResearchController::class, 'expandSection'])->middleware('admin');
     Route::post('/scrape-url', [\App\Http\Controllers\Api\Admin\AiBlogResearchController::class, 'scrapeUrl'])->middleware('admin');
+    Route::post('/scrape-website', [\App\Http\Controllers\Api\AiBusinessController::class, 'scrapeWebsite']);
+    Route::post('/research-business', [\App\Http\Controllers\Api\AiBusinessController::class, 'research']);
+    Route::post('/analyze-review', [\App\Http\Controllers\Api\AiReviewController::class, 'analyzeReview']);
+});
+
+Route::prefix('api/ai')->middleware('throttle:30,1')->group(function () {
+    Route::post('/competitor-compare', [\App\Http\Controllers\Api\AiReviewController::class, 'competitorCompare']);
+    Route::post('/semantic-search', [\App\Http\Controllers\Api\AiReviewController::class, 'semanticSearch']);
 });
 
 // Public image variants are generated once and then served as immutable WebP files.

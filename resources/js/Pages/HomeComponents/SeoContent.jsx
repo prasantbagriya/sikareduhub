@@ -41,10 +41,8 @@ const SeoContent = ({ basePath }) => (
                     <div className="absolute inset-0 bg-[#082755]/10 rounded-[2rem] transform translate-x-4 translate-y-4 md:translate-x-6 md:translate-y-6"></div>
                     <div className="relative z-10 rounded-[2rem] shadow-xl w-full aspect-[4/3] border-4 border-white dark:border-zinc-700 overflow-hidden">
                         <img 
-                            src="/images/672/aboutus.webp" 
+                            src="/uploads/aboutus.webp" 
                             alt="Students studying" 
-                            loading="lazy"
-                            decoding="async"
                             className="w-full h-full object-cover"
                         />
                         <div className="absolute inset-0 -translate-x-full animate-[shimmer_2s_infinite] bg-gradient-to-r from-transparent via-amber-400/50 to-transparent pointer-events-none mix-blend-overlay"></div>

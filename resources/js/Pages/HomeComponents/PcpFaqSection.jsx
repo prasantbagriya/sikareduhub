@@ -113,36 +113,27 @@ export default function PcpFaqSection() {
     return (
         <section 
             id="faq-section" 
-            className="relative pt-4 sm:pt-6 pb-10 sm:pb-14 bg-gradient-to-b from-white via-[#faf7fe] to-white text-slate-900 overflow-visible font-sans border-t border-purple-100/90 select-none"
+            className="relative pt-8 sm:pt-10 pb-12 sm:pb-16 bg-white text-slate-900 overflow-visible font-sans select-none"
         >
+            {/* Side Ambient Glows for Section Separation */}
+            <div className="absolute top-1/2 -left-20 -translate-y-1/2 w-80 sm:w-96 h-80 sm:h-96 bg-purple-200/20 rounded-full blur-[110px] pointer-events-none" />
+            <div className="absolute top-1/2 -right-20 -translate-y-1/2 w-80 sm:w-96 h-80 sm:h-96 bg-purple-200/20 rounded-full blur-[110px] pointer-events-none" />
             {/* Inject JSON-LD Structured Data for Google Rich Snippets */}
             <script 
                 type="application/ld+json" 
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} 
             />
 
-            {/* Ambient Soft Brand Glows */}
-            <div className="absolute inset-0 pointer-events-none overflow-hidden" aria-hidden="true">
-                <div className="absolute top-10 left-10 w-[600px] h-[500px] bg-purple-200/25 rounded-full blur-[140px]" />
-                <div className="absolute bottom-10 right-10 w-[550px] h-[450px] bg-purple-100/35 rounded-full blur-[130px]" />
-            </div>
-
             <div className="relative z-10 w-full max-w-[1520px] mx-auto px-4 sm:px-6 lg:px-8">
                 
                 {/* 2-Column Split Layout matching Services Section (Sticky Left Header while Right Cards Scroll) */}
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start relative">
                     
-                    {/* LEFT COLUMN: Sticky Info & Counselor Card (lg:col-span-5) */}
-                    <div className="lg:col-span-5 lg:sticky lg:top-24 self-start space-y-5">
+                    {/* LEFT COLUMN: Sticky Info & Counselor Card (lg:col-span-5, Sticky Top-28 matching Services Section) */}
+                    <div className="lg:col-span-5 lg:sticky lg:top-28 self-start space-y-5">
                         
                         {/* Header Intro Block */}
                         <div className="reveal-scroll">
-                            {/* Eyebrow Badge */}
-                            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#f7e8fc] text-[#2e0854] text-xs font-bold border border-[#eed3f8] shadow-2xs mb-3">
-                                <MessageSquare className="w-4 h-4 text-[#5b40cf] shrink-0" />
-                                <span>Got Questions? • Sikar Admission &amp; Coaching Guide</span>
-                            </div>
-
                             {/* Main Title */}
                             <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-black text-slate-900 tracking-tight leading-tight">
                                 Frequently Asked{' '}
@@ -217,11 +208,11 @@ export default function PcpFaqSection() {
                         {/* Quick Trust Highlights Pill List */}
                         <div className="reveal-scroll pt-1 flex flex-col gap-2">
                             <div className="flex items-center gap-2 text-xs text-slate-700 font-medium">
-                                <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+                                <CheckCircle2 className="w-4 h-4 text-[#5b40cf] shrink-0" />
                                 <span>100% Transparent Fee &amp; Scholarship Guidelines</span>
                             </div>
                             <div className="flex items-center gap-2 text-xs text-slate-700 font-medium">
-                                <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+                                <CheckCircle2 className="w-4 h-4 text-[#5b40cf] shrink-0" />
                                 <span>Verified Classroom Student Results (AIR 1 NEET, AIR 225 JEE)</span>
                             </div>
                         </div>
@@ -251,10 +242,10 @@ export default function PcpFaqSection() {
                                         onClick={() => toggleFaq(index)}
                                         aria-expanded={isOpen}
                                     >
-                                        <span className={`font-bold text-sm sm:text-base pr-4 transition-colors duration-200 ${
+                                        <span className={`font-semibold text-sm sm:text-[15px] pr-4 transition-colors duration-200 ${
                                             isOpen 
-                                                ? 'text-[#2e0854]' 
-                                                : 'text-slate-900 group-hover:text-[#5b40cf]'
+                                                ? 'text-[#2e0854] font-bold' 
+                                                : 'text-slate-800 group-hover:text-[#5b40cf]'
                                         }`}>
                                             {faq.q}
                                         </span>

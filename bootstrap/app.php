@@ -16,7 +16,13 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->trustProxies(at: '*');
 
         $middleware->validateCsrfTokens(except: [
-            'api/*',
+            'api/instagram/webhook',
+            'api/fb/callback',
+            'api/x/callback',
+            'api/pinterest/callback',
+            'api/instagram/callback',
+            'api/linkedin/callback',
+            'api/bing/callback',
         ]);
 
         $middleware->web(append: [

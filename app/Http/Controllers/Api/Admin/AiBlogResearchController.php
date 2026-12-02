@@ -661,4 +661,54 @@ HTML;
             ]
         ];
     }
+
+    /**
+     * Audit an existing post draft and suggest optimized SEO metadata.
+     */
+    public function seoAudit(Request $request)
+    {
+        $title = trim((string) $request->input('title', ''));
+        $content = strip_tags((string) $request->input('content', ''));
+        $category = trim((string) $request->input('category', 'Education'));
+
+        if ($title === '' && $content === '') {
+            return response()->json(['success' => false, 'error' => 'Title or content is required for SEO audit.'], 422);
+        }
+
+        $plainExcerpt = Str::limit(preg_replace('/\s+/', ' ', $content ?: $title), 155);
+        $fallback = [
+            'seoTitle' => ['value' => Str::limit($title ?: 'Education Guide | Sikar Education Hub', 60, '')],
+            'metaDescription' => ['value' => $plainExcerpt],
+            'excerpt' => ['value' => Str::limit($plainExcerpt, 140)],
+            'ogTitle' => ['value' => Str::limit($title ?: 'Sikar Education Hub', 65, '')],
+            'ogDescription' => ['value' => $plainExcerpt],
+            'keywords' => ['value' => implode(', ', array_filter([$category, 'Sikar Education Hub', 'Sikar Coaching']))],
+        ];
+
+        $apiKey = config('services.gemini.api_key', env('GEMINI_API_KEY'));
+        if (!empty($apiKey) && !app()->environment('testing')) {
+            try {
+                $prompt = "Audit and optimize SEO metadata for this article.\nTitle: {$title}\nCategory: {$category}\nContent snippet: " . Str::limit($content, 1200) . "\nReturn ONLY valid JSON with keys: seoTitle, metaDescription, excerpt, ogTitle, ogDescription, keywords (each as {\"value\": \"...\"}).";
+                $model = config('services.gemini.model', env('GEMINI_MODEL', 'gemini-2.0-flash'));
+                $response = Http::withoutVerifying()->timeout(20)->post(
+                    "https://generativelanguage.googleapis.com/v1beta/models/{$model}:generateContent?key={$apiKey}",
+                    [
+                        'contents' => [['parts' => [['text' => $prompt]]]],
+                        'generationConfig' => ['responseMimeType' => 'application/json', 'temperature' => 0.4, 'maxOutputTokens' => 1024],
+                    ]
+                );
+                if ($response->successful()) {
+                    $raw = $response->json('candidates.0.content.parts.0.text');
+                    $decoded = json_decode(preg_replace('/^```(?:json)?\s*|\s*```$/i', '', trim((string) $raw)), true);
+                    if (is_array($decoded) && !empty($decoded['seoTitle'])) {
+                        return response()->json(['success' => true, 'suggestions' => $decoded]);
+                    }
+                }
+            } catch (\Throwable $e) {
+                Log::warning('SEO Audit Gemini fallback: ' . $e->getMessage());
+            }
+        }
+
+        return response()->json(['success' => true, 'suggestions' => $fallback]);
+    }
 }

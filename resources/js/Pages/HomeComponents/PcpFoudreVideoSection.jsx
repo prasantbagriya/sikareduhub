@@ -1,6 +1,6 @@
 // @ts-nocheck
 import React, { useState, useRef } from 'react';
-import { Volume2, VolumeX, Play, Pause, Sparkles, ArrowRight, ShieldCheck, CheckCircle2 } from 'lucide-react';
+import { Volume2, VolumeX, Play, Pause, Sparkles, ArrowRight, ShieldCheck, CheckCircle2, Smartphone, Heart, Zap, Smile } from 'lucide-react';
 
 export default function PcpFoudreVideoSection() {
     // 4 Campus & Student Life Video Stories
@@ -105,7 +105,11 @@ export default function PcpFoudreVideoSection() {
                         {/* 1. Floating Chat Bubble with Emojis (Exact Agence Foudre Style) */}
                         <div className="relative mb-3 sm:mb-4 inline-block">
                             <div className="inline-flex items-center gap-2 px-4 py-2 rounded-2xl bg-[#ffd6e8] text-[#1f0a38] font-bold text-base sm:text-lg shadow-lg transform -rotate-1 hover:rotate-0 transition-transform cursor-default">
-                                <span className="tracking-widest">📱 💖 😎</span>
+                                <span className="flex items-center gap-2">
+                                    <Smartphone className="w-5 h-5 text-[#1f0a38]" />
+                                    <Heart className="w-5 h-5 text-pink-600 fill-pink-600" />
+                                    <Smile className="w-5 h-5 text-[#1f0a38]" />
+                                </span>
                             </div>
                             {/* Chat bubble tail */}
                             <div className="absolute -bottom-2 left-6 w-3 h-3 bg-[#ffd6e8] transform rotate-45" />
@@ -197,7 +201,7 @@ export default function PcpFoudreVideoSection() {
                             {/* 1. Floating Speech Bubble '⚡' on top-left of Video (Exact Foudre Feature) */}
                             <div className="absolute top-5 left-5 z-30 pointer-events-none">
                                 <div className="relative px-3.5 py-2 rounded-2xl bg-[#ffd6e8] text-[#1f0a38] font-black text-xl shadow-lg transform -rotate-3 group-hover:rotate-0 transition-transform">
-                                    <span>⚡</span>
+                                    <Zap className="w-5 h-5 text-amber-500 fill-amber-500" />
                                     <div className="absolute -bottom-1.5 left-4 w-2.5 h-2.5 bg-[#ffd6e8] transform rotate-45" />
                                 </div>
                             </div>

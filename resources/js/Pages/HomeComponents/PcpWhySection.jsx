@@ -139,11 +139,10 @@ export default function PcpWhySection() {
                         <span>The Unfair Academic Advantage</span>
                     </div>
                     <h2 className="text-3xl sm:text-4xl lg:text-4.5xl font-black text-slate-900 tracking-tight leading-tight">
-                        Why Students & Parents <br className="hidden sm:inline" />
-                        <span className="text-[#3b0764]">Choose PCP Sikar Over Others</span>
+                        Why Choosing PCP Sikar <span className="text-[#3b0764]">is a Smart Choice</span>
                     </h2>
                     <p className="text-sm sm:text-base text-slate-600 mt-3 leading-relaxed font-normal">
-                        Designed with zero compromises. An academic ecosystem built to maximize student potential and turn rigorous preparation into peak national rank.
+                        An integrated academic ecosystem engineered to turn rigorous preparation into peak national ranks with 12-hour daily doubt counters and proven pedagogy.
                     </p>
                 </div>
 
@@ -192,7 +191,7 @@ export default function PcpWhySection() {
                                 <div className="space-y-1.5 pt-4 border-t border-slate-200/80">
                                     {p.bullets.map((b, bIdx) => (
                                         <div key={bIdx} className="flex items-start gap-1.5 text-xs font-semibold text-slate-700">
-                                            <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5" />
+                                            <CheckCircle2 className="w-3.5 h-3.5 text-[#5b40cf] shrink-0 mt-0.5" />
                                             <span>{b}</span>
                                         </div>
                                     ))}

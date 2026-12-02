@@ -2,26 +2,36 @@
 <sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
     <sitemap>
         <loc>{{ $baseUrl }}/sitemap/pages.xml</loc>
-        <lastmod>{{ now()->tz('UTC')->toAtomString() }}</lastmod>
+        <lastmod>{{ $pagesLastmod }}</lastmod>
     </sitemap>
     <sitemap>
         <loc>{{ $baseUrl }}/sitemap/posts.xml</loc>
-        <lastmod>{{ now()->tz('UTC')->toAtomString() }}</lastmod>
+        <lastmod>{{ $postsLastmod }}</lastmod>
     </sitemap>
     <sitemap>
         <loc>{{ $baseUrl }}/sitemap/categories.xml</loc>
-        <lastmod>{{ now()->tz('UTC')->toAtomString() }}</lastmod>
+        <lastmod>{{ $categoriesLastmod }}</lastmod>
     </sitemap>
     <sitemap>
         <loc>{{ $baseUrl }}/sitemap/authors.xml</loc>
-        <lastmod>{{ now()->tz('UTC')->toAtomString() }}</lastmod>
+        <lastmod>{{ $authorsLastmod }}</lastmod>
     </sitemap>
+    @if($hasStories)
     <sitemap>
         <loc>{{ $baseUrl }}/sitemap/stories.xml</loc>
-        <lastmod>{{ now()->tz('UTC')->toAtomString() }}</lastmod>
+        <lastmod>{{ $storiesLastmod }}</lastmod>
     </sitemap>
+    @endif
+    @if($hasBusinesses)
+    <sitemap>
+        <loc>{{ $baseUrl }}/sitemap/businesses.xml</loc>
+        <lastmod>{{ $businessesLastmod }}</lastmod>
+    </sitemap>
+    @endif
+    @if($hasNews)
     <sitemap>
         <loc>{{ $baseUrl }}/news-sitemap.xml</loc>
-        <lastmod>{{ now()->tz('UTC')->toAtomString() }}</lastmod>
+        <lastmod>{{ $postsLastmod }}</lastmod>
     </sitemap>
+    @endif
 </sitemapindex>
