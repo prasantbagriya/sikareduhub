@@ -73,7 +73,6 @@ class HomeController extends Controller
                     $count = Post::where('published', true)
                         ->where(function($q) use ($cat) {
                             $q->where('category', $cat->name)
-                              ->orWhere('category_id', $cat->id)
                               ->orWhere('category', $cat->slug);
                         })->count();
                     $cat->posts_count = $count;
