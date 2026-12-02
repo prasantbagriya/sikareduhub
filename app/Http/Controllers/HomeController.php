@@ -83,11 +83,58 @@ class HomeController extends Controller
                 ->values()
                 ->toArray();
             $featuredBusinesses = [];
-            // Hero section utilizes CSS gradient and branded elements; no external LCP background image preload needed
-            $heroImage = null;
+            try {
+                $featuredBusinesses = \App\Models\Business::select(['id', 'name', 'slug', 'logo', 'category', 'category_name', 'rating', 'review_count', 'trust_score', 'is_verified', 'city'])
+                    ->orderByDesc('is_verified')
+                    ->orderByDesc('trust_score')
+                    ->orderByDesc('rating')
+                    ->take(4)
+                    ->get()
+                    ->toArray();
+            } catch (\Throwable $e) {}
+
+            $heroImage = !empty($featuredPosts[0]['coverImage']) ? $featuredPosts[0]['coverImage'] : $this->responsiveImageUrl('/uploads/background.webp', 672);
 
             $feedPosts = [];
+            try {
+                $feedPosts = Post::with(['author:id,username,flair', 'community:id,name,display_name,icon_image'])
+                    ->withCount('comments')
+                    ->whereNotNull('community_id')
+                    ->published()
+                    ->orderByDesc('score')
+                    ->orderByDesc('created_at')
+                    ->take(5)
+                    ->get()
+                    ->map(function ($p) {
+                        $authorRel = $p->getRelation('author');
+                        $communityRel = $p->getRelation('community');
+                        return [
+                            'id' => $p->id,
+                            'title' => $p->title,
+                            'slug' => \Illuminate\Support\Str::slug($p->title),
+                            'content' => \Illuminate\Support\Str::limit(strip_tags($p->content ?: ''), 160),
+                            'community' => $communityRel ? $communityRel->name : 'sikar',
+                            'community_display_name' => $communityRel ? ($communityRel->display_name ?: $communityRel->name) : 'Sikar',
+                            'author' => [
+                                'username' => $authorRel ? $authorRel->username : 'student',
+                                'flair' => $authorRel ? $authorRel->flair : null,
+                            ],
+                            'score' => $p->score ?? 0,
+                            'comments_count' => $p->comments_count ?? 0,
+                            'created_at' => $p->created_at ? $p->created_at->diffForHumans() : '',
+                        ];
+                    })
+                    ->toArray();
+            } catch (\Throwable $e) {}
+
             $topCommunities = [];
+            try {
+                $topCommunities = Community::withCount('members')
+                    ->orderByDesc('members_count')
+                    ->take(5)
+                    ->get(['id', 'name', 'display_name', 'icon_image'])
+                    ->toArray();
+            } catch (\Throwable $e) {}
 
             return [
                 'morePosts' => $allPublishedPosts,
@@ -101,16 +148,16 @@ class HomeController extends Controller
                 'feedPosts' => $feedPosts,
                 'topCommunities' => $topCommunities,
                 'meta' => [
-                    'title' => 'PCP Sikar | Top JEE & NEET Coaching in Sikar & Jaipur Since 2009',
-                    'description' => 'PCP Sikar (Prince Career Pioneer) is a premier JEE & NEET coaching institute in Sikar and Jaipur since 2009. Known for NEET AIR-1, JEE Advanced toppers, 12-hour continuous doubt desks, disciplined campuses, and AC hostels.',
-                    'keywords' => 'pcp sikar, prince career pioneer, jee neet coaching sikar, pcp sikar campus, pcp sikar results, pcp sikar hostel, best neet coaching in sikar, best jee coaching in sikar, pcp jaipur',
-                    'og_title' => 'PCP Sikar | Trusted JEE & NEET Coaching Institute in Sikar & Jaipur',
-                    'og_description' => 'PCP Sikar is a leading JEE & NEET coaching institute in Sikar and Jaipur since 2009. Part of Prince Eduhub, known for disciplined campuses, expert faculty, hostels, and consistent top results.',
-                    'twitter_title' => 'PCP Sikar - Top JEE & NEET Coaching in Sikar & Jaipur',
-                    'twitter_description' => 'PCP Sikar is a leading JEE & NEET coaching institute in Sikar and Jaipur since 2009. Part of Prince Eduhub, known for disciplined campuses, expert faculty, hostels, and consistent top results.',
+                    'title' => 'Sikar Education Hub: Schools, Colleges, Admissions & Coaching Guide',
+                    'description' => 'Explore top schools, colleges, coaching institutes, and admissions in Sikar with Sikar Education Hub. Comprehensive guides on NEET, JEE, CBSE, RBSE, and higher education.',
+                    'keywords' => 'Sikar Education Hub, schools in sikar, neet coaching sikar, jee coaching sikar, rbse school sikar, cbse school sikar, colleges in sikar, sikareducationhub, sikar education blog',
+                    'og_title' => 'Sikar Education Hub - Guide to Schools, Colleges & Coaching in Sikar',
+                    'og_description' => 'Your trusted companion for navigating the educational landscape of Sikar. Explore top schools, colleges, and coaching institutes with verified guides.',
+                    'twitter_title' => 'Sikar Education Hub - Schools, Colleges, Coaching & Admissions',
+                    'twitter_description' => 'Your trusted companion for navigating the educational landscape of Sikar. Explore top schools, colleges, and coaching institutes with verified guides.',
                     'url' => url('/'),
                     'type' => 'website',
-                    'og_image' => url('/uploads/pcp/Neet-2026.jpg'),
+                    'og_image' => url('/uploads/social-cover.webp'),
                     'twitter_card' => 'summary_large_image',
                     // Blade emits this before the JavaScript application starts, allowing
                     // the browser to request the LCP image immediately.
@@ -123,7 +170,7 @@ class HomeController extends Controller
                                     "@type" => "WebSite",
                                     "@id" => url('/') . "/#website",
                                     "url" => url('/'),
-                                    "name" => "PCP Sikar",
+                                    "name" => "Sikar Education Hub",
                                     "potentialAction" => [
                                         "@type" => "SearchAction",
                                         "target" => url('/search?q={search_term_string}'),
@@ -133,36 +180,30 @@ class HomeController extends Controller
                                 [
                                     "@type" => "Organization",
                                     "@id" => url('/') . "/#organization",
-                                    "name" => "PCP Sikar (Prince Career Pioneer)",
+                                    "name" => "Sikar Education Hub",
                                     "url" => url('/'),
                                     "logo" => [
                                         "@type" => "ImageObject",
-                                        "url" => url('/uploads/pcp_logo.png')
+                                        "url" => url('/uploads/2026/07/Logo_sikareducationhub.png')
                                     ],
                                     "sameAs" => [
-                                        "https://pcpsikar.com",
-                                        "https://www.facebook.com/pcpsikar",
-                                        "https://www.youtube.com/@pcpsikar",
-                                        "https://www.instagram.com/pcp_sikar"
+                                        "https://sikareducationhub.com"
                                     ]
                                 ],
                                 [
-                                    "@type" => "EducationalOrganization",
-                                    "@id" => url('/') . "/#educationalorganization",
-                                    "name" => "PCP Sikar (Prime Branch)",
+                                    "@type" => "LocalBusiness",
+                                    "@id" => url('/') . "/#localbusiness",
+                                    "name" => "Sikar Education Hub",
                                     "url" => url('/'),
-                                    "image" => url('/uploads/pcp_logo.png'),
-                                    "telephone" => "+91-9610892222",
+                                    "image" => url('/uploads/2026/07/Logo_sikareducationhub.png'),
                                     "address" => [
                                         "@type" => "PostalAddress",
-                                        "streetAddress" => "Palwas Road",
                                         "addressLocality" => "Sikar",
                                         "addressRegion" => "Rajasthan",
-                                        "postalCode" => "332001",
                                         "addressCountry" => "IN"
                                     ],
                                     "sameAs" => [
-                                        "https://pcpsikar.com"
+                                        "https://sikareducationhub.com"
                                     ]
                                 ]
                             ]
@@ -173,7 +214,7 @@ class HomeController extends Controller
         };
 
         try {
-            $homeData = \Illuminate\Support\Facades\Cache::remember('homepage_data_pcp_v1', 3600, $getHomeData);
+            $homeData = \Illuminate\Support\Facades\Cache::remember('homepage_data_v7', 3600, $getHomeData);
         } catch (\Throwable $e) {
             \Illuminate\Support\Facades\Log::warning('Homepage cache error: ' . $e->getMessage());
             $homeData = $getHomeData();
@@ -200,24 +241,6 @@ class HomeController extends Controller
             });
         } catch (\Exception $e) {}
 
-        $reviewsData = null;
-        try {
-            $reviewsData = \Illuminate\Support\Facades\Cache::remember('pcp_reviews_data_v4', 3600, function () {
-                try {
-                    $response = \Illuminate\Support\Facades\Http::timeout(3)->get('https://app.coachingsinsikar.com/api/widget/reviews?locationName=accounts%2F113869565307694473678%2Flocations%2F4936449928671220296&minRating=4');
-                    if ($response->successful()) {
-                        return $response->json();
-                    }
-                } catch (\Throwable $e) {}
-
-                $localFile = base_path('pcp_reviews_data.json');
-                if (file_exists($localFile)) {
-                    return json_decode(file_get_contents($localFile), true);
-                }
-                return null;
-            });
-        } catch (\Throwable $e) {}
-
         $viewData = [
             'morePosts' => $homeData['morePosts'] ?? [],
             'featuredPosts' => $homeData['featuredPosts'] ?? [],
@@ -231,7 +254,6 @@ class HomeController extends Controller
             'feedPosts' => $homeData['feedPosts'] ?? [],
             'topCommunities' => $homeData['topCommunities'] ?? [],
             'global_nav' => $global_nav,
-            'reviewsData' => $reviewsData,
         ];
 
         return view('home', $viewData);
@@ -240,7 +262,7 @@ class HomeController extends Controller
     public function getFeedData()
     {
         try {
-            $homeData = \Illuminate\Support\Facades\Cache::get('homepage_data_v6');
+            $homeData = \Illuminate\Support\Facades\Cache::get('homepage_data_v7');
         } catch (\Throwable $e) {
             $homeData = null;
         }
@@ -248,7 +270,7 @@ class HomeController extends Controller
         if (!$homeData) {
             $this->index();
             try {
-                $homeData = \Illuminate\Support\Facades\Cache::get('homepage_data_v6');
+                $homeData = \Illuminate\Support\Facades\Cache::get('homepage_data_v7');
             } catch (\Throwable $e) {
                 $homeData = null;
             }

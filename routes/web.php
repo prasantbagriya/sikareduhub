@@ -7,25 +7,6 @@ use Inertia\Inertia;
 
 Route::get('/', [\App\Http\Controllers\HomeController::class, 'index'])->name('home')->middleware('cacheResponse:86400');
 
-Route::get('/api/pcp/reviews', function () {
-    $reviews = \Illuminate\Support\Facades\Cache::remember('pcp_reviews_data_v4', 3600, function () {
-        try {
-            $response = \Illuminate\Support\Facades\Http::timeout(4)->get('https://app.coachingsinsikar.com/api/widget/reviews?locationName=accounts%2F113869565307694473678%2Flocations%2F4936449928671220296&minRating=4');
-            if ($response->successful()) {
-                return $response->json();
-            }
-        } catch (\Throwable $e) {}
-
-        $localFile = base_path('pcp_reviews_data.json');
-        if (file_exists($localFile)) {
-            return json_decode(file_get_contents($localFile), true);
-        }
-        return ['success' => false, 'reviews' => []];
-    });
-
-    return response()->json($reviews);
-})->name('api.pcp.reviews');
-
 Route::get('/sitemap.xml', [\App\Http\Controllers\SitemapController::class, 'index'])->name('sitemap.index');
 Route::get('/sitemap_index.xml', [\App\Http\Controllers\SitemapController::class, 'index'])->name('sitemap.sitemap_index');
 Route::get('/sitemaps.xml', [\App\Http\Controllers\SitemapController::class, 'index']);

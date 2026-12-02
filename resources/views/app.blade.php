@@ -121,7 +121,8 @@
             }
         </script>
         
-        <meta name="google-site-verification" content="{{ env('GOOGLE_SITE_VERIFICATION', 'HcrL5h0jDeKpvNkKKIjIAUm-bR_AY0bu07aJsU4qLuQ') }}" />
+        <meta name="google-site-verification" content="{{ env('GOOGLE_SITE_VERIFICATION', 'zEiDeZGcYYRRZg_iDJiEwWz31_Wihtb2fkbaclTf9Qk') }}" />
+        <meta name="google-site-verification" content="HcrL5h0jDeKpvNkKKIjIAUm-bR_AY0bu07aJsU4qLuQ" />
         <meta name="msvalidate.01" content="{{ env('BING_SITE_VERIFICATION', 'FB8652B2A23AAD6CEE2AF8CACF4580A9') }}" />
 
         <link rel="alternate" type="application/rss+xml" title="Blog RSS Feed" href="{{ url('/blog/feed.xml') }}" />
@@ -151,24 +152,6 @@
 
         <!-- Critical CSS to prevent complete layout breakage before main CSS loads -->
         <style>
-            @if($outfit400Font)
-            @font-face {
-                font-family: 'Outfit';
-                font-style: normal;
-                font-display: swap;
-                font-weight: 400;
-                src: url('/build/{{ $outfit400Font }}') format('woff2');
-            }
-            @endif
-            @if($outfit700Font)
-            @font-face {
-                font-family: 'Outfit';
-                font-style: normal;
-                font-display: swap;
-                font-weight: 700;
-                src: url('/build/{{ $outfit700Font }}') format('woff2');
-            }
-            @endif
             *,*::before,*::after{box-sizing:border-box;padding:0;margin:0}
             html{font-size:16px;-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth}
             body{font-family:'Outfit',system-ui,-apple-system,sans-serif;background:#ffffff;color:#0f172a;line-height:1.6;-webkit-font-smoothing:antialiased}
@@ -306,51 +289,28 @@
                             @endforeach
                         </div>
                     </div>
-                @elseif (in_array(($page['component'] ?? ''), ['Category/Show', 'Author/Show']) && isset($page['props']['posts']))
-                    @php
-                        $postsList = is_array($page['props']['posts']) ? $page['props']['posts'] : ($page['props']['posts']['data'] ?? []);
-                        $previewPosts = array_slice($postsList, 0, 6);
-                        $pageTitle = $page['props']['meta']['h1'] ?? ($page['props']['meta']['title'] ?? ($page['props']['categoryName'] ?? ($page['props']['author']['name'] ?? 'Explore Content')));
-                    @endphp
-                    <!-- Lite Category/Author Listing for Instant FCP & LCP -->
-                    <div class="lite-taxonomy-container" style="max-width: 1280px; margin: 0 auto; padding: 24px 20px; padding-top: 40px; font-family: 'Outfit', system-ui, -apple-system, sans-serif;">
-                        <h1 style="font-size: clamp(2rem, 4vw, 2.75rem); font-weight: 800; line-height: 1.2; margin-bottom: 28px; color: #0f172a;">{{ $pageTitle }}</h1>
-                        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 28px; margin-bottom: 48px;">
-                            @foreach($previewPosts as $idx => $item)
-                                @php
-                                    $itemCover = !empty($item['coverImage']) ? (str_starts_with($item['coverImage'], 'http') ? $item['coverImage'] : url($item['coverImage'])) : '/uploads/read.webp';
-                                    $itemDate = !empty($item['date']) ? \Carbon\Carbon::parse($item['date'])->format('M d, Y') : '';
-                                    $itemSlug = $item['url_path'] ?? ('/blog/' . ($item['slug'] ?? ''));
-                                @endphp
-                                <article style="border: 1px solid #e2e8f0; border-radius: 12px; overflow: hidden; background: #ffffff; display: flex; flex-direction: column;">
-                                    <a href="{{ $itemSlug }}" style="display: block; position: relative; width: 100%; aspect-ratio: 16/9; background: #e2e8f0; overflow: hidden;">
-                                        <img src="{{ $itemCover }}" alt="{{ $item['title'] ?? 'Post Cover' }}" style="width: 100%; height: 100%; object-fit: cover; display: block;" @if($idx === 0) fetchpriority="high" loading="eager" @else loading="lazy" @endif>
-                                    </a>
-                                    <div style="padding: 20px; display: flex; flex-direction: column; flex-grow: 1;">
-                                        <h2 style="font-size: 1.25rem; font-weight: 700; line-height: 1.35; margin-bottom: 12px; color: #0f172a;">
-                                            <a href="{{ $itemSlug }}">{{ $item['title'] ?? '' }}</a>
-                                        </h2>
-                                        @if(!empty($item['excerpt']))
-                                            <p style="font-size: 0.925rem; color: #475569; line-height: 1.5; margin-bottom: 16px; flex-grow: 1;">{{ \Illuminate\Support\Str::limit(strip_tags($item['excerpt']), 120) }}</p>
-                                        @endif
-                                    </div>
-                                </article>
-                            @endforeach
-                        </div>
-                    </div>
-                @elseif (str_starts_with(($page['component'] ?? ''), 'Static/'))
-                    @php
-                        $staticTitle = $page['props']['meta']['title'] ?? ($page['props']['page']['title'] ?? 'Sikar Education Hub');
-                    @endphp
-                    <div class="lite-static-container" style="max-width: 900px; margin: 0 auto; padding: 24px 20px; padding-top: 60px; font-family: 'Outfit', system-ui, -apple-system, sans-serif;">
-                        <h1 style="font-size: clamp(2rem, 4vw, 2.75rem); font-weight: 800; line-height: 1.2; margin-bottom: 24px; color: #0f172a;">{{ $staticTitle }}</h1>
-                        <div style="height: 1px; width: 100%; background: #e2e8f0; margin-bottom: 32px;"></div>
-                    </div>
                 @elseif (($page['component'] ?? '') === 'Reviews/Index')
-                    <div class="lite-reviews-container" style="padding: 20px; max-width: 900px; margin: 0 auto; margin-top: 100px;">
-                        <h1 style="font-size: 2.25rem; font-weight: 800; color: #0f172a; margin-bottom: 16px;">Trust What You Buy.</h1>
-                        <div class="skeleton-item" style="height: 48px; width: 60%; margin-bottom: 24px;"></div>
-                        <div class="skeleton-item" style="height: 20px; width: 80%; margin-bottom: 40px; border-radius: 4px;"></div>
+                    @php
+                        $preloadImage = $page['props']['meta']['preload_image'] ?? '/uploads/background.webp';
+                    @endphp
+                    <!-- Lite Reviews Index HTML for Instant FCP & LCP before React Hydrates -->
+                    <div class="lite-reviews-container" style="background:#0f172a; min-height:540px; color:#ffffff; padding:24px 16px 40px; text-align:center; position:relative; overflow:hidden; font-family:'Outfit',system-ui,-apple-system,sans-serif; display:flex; flex-direction:column; justify-content:center; align-items:center;">
+                        <img src="{{ $preloadImage }}" alt="" aria-hidden="true" fetchpriority="high" loading="eager" decoding="async" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:0; opacity:0.18;" />
+                        <div style="position:relative; z-index:10; max-width:850px; margin:0 auto; width:100%;">
+                            <div style="display:inline-flex; align-items:center; gap:8px; padding:6px 16px; border-radius:9999px; background:rgba(59,130,246,0.2); color:#60a5fa; font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:0.1em; border:1px solid rgba(59,130,246,0.3); margin-bottom:16px;">
+                                Editorial Reputation Intelligence Platform
+                            </div>
+                            <h1 style="font-size:clamp(2.2rem, 5vw, 4rem); font-weight:800; line-height:1.1; margin-bottom:16px; color:#ffffff; letter-spacing:-0.02em;">
+                                Read Reviews. <br />
+                                <span style="color:#60a5fa;">Trust What You Buy.</span>
+                            </h1>
+                            <p style="color:rgba(255,255,255,0.8); font-size:1.1rem; max-width:640px; margin:0 auto 24px; line-height:1.6;">
+                                Discover 10M+ verified companies evaluated by real customer invoices, AI fraud detection, and 0–100 Trust Scores.
+                            </p>
+                            <div style="max-width:700px; margin:0 auto; height:50px; background:#ffffff; border-radius:9999px; display:flex; align-items:center; padding:0 20px; box-shadow:0 10px 25px -5px rgba(0,0,0,0.3);">
+                                <span style="color:#94a3b8; font-size:0.95rem;">Search company, category, or ask AI...</span>
+                            </div>
+                        </div>
                     </div>
                 @else
                     <!-- Skeleton Loader for FCP Boost (Fallback when SSR is offline) -->

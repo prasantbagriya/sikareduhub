@@ -1,0 +1,1 @@
+import"./rolldown-runtime-QTnfLwEv.js";import{wn as e}from"./lucide-icons-qSJYJPBs.js";import{t}from"./vendor-react-MKq4v0-9.js";import n from"./AdminLayout-CBKgNRQX.js";import{t as r}from"./AuthorForm-B91TXb7W.js";e();var i=t();function a({author:e}){return(0,i.jsx)(r,{author:e})}a.layout=e=>(0,i.jsx)(n,{children:e});export{a as default};

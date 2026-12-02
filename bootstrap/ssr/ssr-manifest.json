@@ -4,8 +4,8 @@
   ],
   "node_modules/laravel-vite-plugin/inertia-helpers/index.js": [],
   "resources/css/app.css": [
-    "/build/assets/PostForm-CpAt8PYS.js",
-    "/build/assets/PostForm-DwI_v4M8.css",
+    "/build/assets/PostForm-D3tS3nOg.js",
+    "/build/assets/PostForm-BoAhRNft.css",
     "/build/assets/outfit-latin-ext-400-normal-5tcqmc2S.woff2",
     "/build/assets/outfit-latin-ext-400-normal-DHm7mdGe.woff",
     "/build/assets/outfit-latin-400-normal-BGsTXAXT.woff2",
@@ -77,13 +77,13 @@
     "/build/assets/GuestLayout-BnzmHQ1V.js"
   ],
   "resources/js/NextComponents/BlogFooter.tsx": [
-    "/build/assets/BlogFooter-xtVfSwl3.js"
+    "/build/assets/BlogFooter-Dvy8QqNM.js"
   ],
   "resources/js/NextComponents/BrandIcons.tsx": [
-    "/build/assets/BrandIcons-EKrvry51.js"
+    "/build/assets/BrandIcons-BcIwzAGg.js"
   ],
   "resources/js/NextComponents/GlobalNavbar.tsx": [
-    "/build/assets/GlobalNavbar-qw3J78hM.js"
+    "/build/assets/GlobalNavbar-DUc1tfNU.js"
   ],
   "resources/js/NextComponents/SeoMeta.jsx": [
     "/build/assets/SeoMeta-DZtUMvKs.js"
@@ -152,11 +152,11 @@
     "/build/assets/Index-xFizSJ23.js"
   ],
   "resources/js/Pages/Admin/Pinterest/Index.jsx": [
-    "/build/assets/Index-ohfQtyIq.js"
+    "/build/assets/Index-ll9CwG5T.js"
   ],
   "resources/js/Pages/Admin/PostForm.tsx": [
-    "/build/assets/PostForm-CpAt8PYS.js",
-    "/build/assets/PostForm-DwI_v4M8.css",
+    "/build/assets/PostForm-D3tS3nOg.js",
+    "/build/assets/PostForm-BoAhRNft.css",
     "/build/assets/outfit-latin-ext-400-normal-5tcqmc2S.woff2",
     "/build/assets/outfit-latin-ext-400-normal-DHm7mdGe.woff",
     "/build/assets/outfit-latin-400-normal-BGsTXAXT.woff2",
@@ -171,10 +171,10 @@
     "/build/assets/outfit-latin-700-normal-D4itBLBr.woff"
   ],
   "resources/js/Pages/Admin/Posts/Edit.jsx": [
-    "/build/assets/Edit-CfJeoWty.js"
+    "/build/assets/Edit-DIDkrY1a.js"
   ],
   "resources/js/Pages/Admin/Posts/New.jsx": [
-    "/build/assets/New-Brnzseyq.js"
+    "/build/assets/New-DVfW1waS.js"
   ],
   "resources/js/Pages/Admin/SearchConsole/Index.jsx": [
     "/build/assets/Index-CiB-TMzA.js"
@@ -231,208 +231,103 @@
     "/build/assets/VerifyEmail-cLfR4zR5.js"
   ],
   "resources/js/Pages/Author/Index.jsx": [
-    "/build/assets/Index-BhI24G8u.js"
+    "/build/assets/Index-DAjxfJHX.js"
   ],
   "resources/js/Pages/Author/Show.jsx": [
-    "/build/assets/Show-BovNMGnD.js"
+    "/build/assets/Show-nacOBAzG.js"
   ],
   "resources/js/Pages/Blog/Index.jsx": [
-    "/build/assets/Index-DlVuxGm52.js"
+    "/build/assets/Index-BDEkCV8n2.js"
   ],
   "resources/js/Pages/Blog/Show.jsx": [
-    "/build/assets/Show-D_5xqX79.js"
+    "/build/assets/Show-CgsRgcRF.js"
   ],
   "resources/js/Pages/Business/Create.jsx": [
     "/build/assets/Create-UbAqWnSK.js"
   ],
   "resources/js/Pages/Business/Edit.jsx": [
-    "/build/assets/Edit-DgXEKd5y2.js"
+    "/build/assets/Edit-DgXEKd5y.js"
   ],
   "resources/js/Pages/Category/Index.jsx": [
-    "/build/assets/Index-Bwvfe3BO.js"
+    "/build/assets/Index-CXcdz9Fg.js"
   ],
   "resources/js/Pages/Category/Show.jsx": [
-    "/build/assets/Show-BC-MHDu1.js"
+    "/build/assets/Show-1EYCamXb.js"
   ],
   "resources/js/Pages/Community/Create.jsx": [
-    "/build/assets/Create-DIaSirEz.js"
+    "/build/assets/Create-DgcKAbAr.js"
   ],
   "resources/js/Pages/Community/Edit.jsx": [
     "/build/assets/Edit-CWZuYsIl.js"
   ],
   "resources/js/Pages/Community/Feed.jsx": [
-    "/build/assets/Feed-CQNToOPA.js"
+    "/build/assets/Feed-Dbee9jn7.js"
   ],
   "resources/js/Pages/Community/ModQueue.jsx": [
     "/build/assets/ModQueue-D2Z2vg_P.js"
   ],
   "resources/js/Pages/Community/Show.jsx": [
-    "/build/assets/Show-CLskoshj.js"
+    "/build/assets/Show-Dw3hDIEB.js"
   ],
   "resources/js/Pages/Courses/Index.jsx": [
-    "/build/assets/Index-Dn09CRpQ.js"
+    "/build/assets/Index-BUO56GY-.js"
   ],
   "resources/js/Pages/Courses/Show.jsx": [
-    "/build/assets/Show-BjOxUZQd.js"
+    "/build/assets/Show-YkEz27-8.js"
   ],
   "resources/js/Pages/Dashboard.jsx": [
     "/build/assets/Dashboard-Bev2GkH-.js"
   ],
   "resources/js/Pages/HomeComponents/BlogSection.jsx": [
-    "/build/assets/BlogSection-DdOqMTF6.js"
+    "/build/assets/BlogSection-CFlN-lyj.js"
   ],
   "resources/js/Pages/HomeComponents/CategorySection.jsx": [
-    "/build/assets/CategorySection-Cm4V2bak.js"
+    "/build/assets/CategorySection-B8PaDzPv.js"
   ],
   "resources/js/Pages/HomeComponents/CommunityFeedSection.jsx": [
-    "/build/assets/CommunityFeedSection-C0nLPMmn.js"
+    "/build/assets/CommunityFeedSection-CtPs81GO.js"
   ],
   "resources/js/Pages/HomeComponents/EditorialFeed.jsx": [
-    "/build/assets/EditorialFeed-BtmFUIrm.js"
+    "/build/assets/EditorialFeed-BLcB1iQ7.js"
   ],
   "resources/js/Pages/HomeComponents/FAQSection.jsx": [
-    "/build/assets/FAQSection-CdXC3Sm8.js"
+    "/build/assets/FAQSection-ChnPFbII.js"
   ],
   "resources/js/Pages/HomeComponents/HeroMagazine.jsx": [
-    "/build/assets/HeroMagazine-k32qYTvQ.js"
+    "/build/assets/HeroMagazine-CQBbtP1F.js"
   ],
   "resources/js/Pages/HomeComponents/HomeFooter.tsx": [
-    "/build/assets/HomeFooter-D1PJw1_P.js"
+    "/build/assets/HomeFooter-Bit0Srpw.js"
   ],
   "resources/js/Pages/HomeComponents/HomeHeroSlider.jsx": [
-    "/build/assets/HomeHeroSlider-DOaeE8Py.js"
+    "/build/assets/HomeHeroSlider-D60QViET.js"
   ],
   "resources/js/Pages/HomeComponents/HomeNavbar.tsx": [
-    "/build/assets/HomeNavbar-DHTI60cE.js"
+    "/build/assets/HomeNavbar-DJUVpPq4.js"
   ],
   "resources/js/Pages/HomeComponents/InstitutesSection.jsx": [
-    "/build/assets/InstitutesSection-ByfCJohD.js"
-  ],
-  "resources/js/Pages/HomeComponents/PcpAirAppSection.jsx": [
-    "/build/assets/PcpAirAppSection-pSM5x4OO.js"
-  ],
-  "resources/js/Pages/HomeComponents/PcpAppEcosystem.jsx": [
-    "/build/assets/PcpAppEcosystem-CsMX1CYv.js"
-  ],
-  "resources/js/Pages/HomeComponents/PcpBlogUpdatesSection.jsx": [
-    "/build/assets/PcpBlogUpdatesSection-B7fCDReP.js"
-  ],
-  "resources/js/Pages/HomeComponents/PcpBrandLogo.jsx": [
-    "/build/assets/PcpBrandLogo-pQJ-sF4e.js"
-  ],
-  "resources/js/Pages/HomeComponents/PcpBriefSection.jsx": [
-    "/build/assets/PcpBriefSection-DqQIp8ev.js"
-  ],
-  "resources/js/Pages/HomeComponents/PcpCampusMapSection.jsx": [
-    "/build/assets/PcpCampusMapSection-B289is2U.js"
-  ],
-  "resources/js/Pages/HomeComponents/PcpCampusesSection.jsx": [
-    "/build/assets/PcpCampusesSection-CvA7nKr1.js"
-  ],
-  "resources/js/Pages/HomeComponents/PcpCommunitySection.jsx": [
-    "/build/assets/PcpCommunitySection-t5Gb3spA.js"
-  ],
-  "resources/js/Pages/HomeComponents/PcpCoursesSection.jsx": [
-    "/build/assets/PcpCoursesSection-CcGEfeRi.js"
-  ],
-  "resources/js/Pages/HomeComponents/PcpFacilitiesSection.jsx": [
-    "/build/assets/PcpFacilitiesSection-CwiHImoI.js"
-  ],
-  "resources/js/Pages/HomeComponents/PcpFaqSection.jsx": [
-    "/build/assets/PcpFaqSection-DbSNdUsi.js"
-  ],
-  "resources/js/Pages/HomeComponents/PcpFloatingBar.jsx": [
-    "/build/assets/PcpFloatingBar-C82du19i.js"
-  ],
-  "resources/js/Pages/HomeComponents/PcpFoudreVideoSection.jsx": [
-    "/build/assets/PcpFoudreVideoSection-DKnvQ8Xb.js"
-  ],
-  "resources/js/Pages/HomeComponents/PcpGalleryShowcase.jsx": [
-    "/build/assets/PcpGalleryShowcase-DufQ7uhe.js"
-  ],
-  "resources/js/Pages/HomeComponents/PcpHeroSection.jsx": [
-    "/build/assets/PcpHeroSection-Cp8tVbqe.js"
-  ],
-  "resources/js/Pages/HomeComponents/PcpImagesCloudSection.jsx": [
-    "/build/assets/PcpImagesCloudSection-BrQzMla8.js"
-  ],
-  "resources/js/Pages/HomeComponents/PcpInfoHubSection.jsx": [
-    "/build/assets/PcpInfoHubSection-DNtbZNoN.js"
-  ],
-  "resources/js/Pages/HomeComponents/PcpJaipurLaunchSection.jsx": [
-    "/build/assets/PcpJaipurLaunchSection-ApdqNYN3.js"
-  ],
-  "resources/js/Pages/HomeComponents/PcpJourneySection.jsx": [
-    "/build/assets/PcpJourneySection-Cj47HTIK.js"
-  ],
-  "resources/js/Pages/HomeComponents/PcpOlympiadCountdown.jsx": [
-    "/build/assets/PcpOlympiadCountdown-4XSVK5Ur.js"
-  ],
-  "resources/js/Pages/HomeComponents/PcpProcessSection.jsx": [
-    "/build/assets/PcpProcessSection-DvQzYa6z.js"
-  ],
-  "resources/js/Pages/HomeComponents/PcpPsatTestSection.jsx": [
-    "/build/assets/PcpPsatTestSection-Cc76wKWC.js"
-  ],
-  "resources/js/Pages/HomeComponents/PcpResultsGallery.jsx": [
-    "/build/assets/PcpResultsGallery-D5mWsttW.js"
-  ],
-  "resources/js/Pages/HomeComponents/PcpResultsOrbitSection.jsx": [
-    "/build/assets/PcpResultsOrbitSection-T1Q3v_8K.js"
-  ],
-  "resources/js/Pages/HomeComponents/PcpReviewsSection.jsx": [
-    "/build/assets/PcpReviewsSection-CKv3OQ6o.js"
-  ],
-  "resources/js/Pages/HomeComponents/PcpScalingSystem.jsx": [
-    "/build/assets/PcpScalingSystem-C0Okkr3F.js"
-  ],
-  "resources/js/Pages/HomeComponents/PcpScholarshipSection.jsx": [
-    "/build/assets/PcpScholarshipSection-whO4qDR2.js"
-  ],
-  "resources/js/Pages/HomeComponents/PcpServicesSection.jsx": [
-    "/build/assets/PcpServicesSection-DqHofBw8.js"
-  ],
-  "resources/js/Pages/HomeComponents/PcpStatsBanner.jsx": [
-    "/build/assets/PcpStatsBanner-CPTT78GP.js"
-  ],
-  "resources/js/Pages/HomeComponents/PcpStatsTicker.jsx": [
-    "/build/assets/PcpStatsTicker-_enzeENL.js"
-  ],
-  "resources/js/Pages/HomeComponents/PcpThreeYearResultsSection.jsx": [
-    "/build/assets/PcpThreeYearResultsSection-CkGDWu42.js"
-  ],
-  "resources/js/Pages/HomeComponents/PcpToppersMarquee.jsx": [
-    "/build/assets/PcpToppersMarquee-C6dBeaLd.js"
-  ],
-  "resources/js/Pages/HomeComponents/PcpVideoReviewsSection.jsx": [
-    "/build/assets/PcpVideoReviewsSection-YRajBq4w.js"
-  ],
-  "resources/js/Pages/HomeComponents/PcpWhatIsIncluded.jsx": [
-    "/build/assets/PcpWhatIsIncluded-A_l4yjH1.js"
-  ],
-  "resources/js/Pages/HomeComponents/PcpWhySection.jsx": [
-    "/build/assets/PcpWhySection-CQu9cxZI.js"
+    "/build/assets/InstitutesSection-BzPRYwER.js"
   ],
   "resources/js/Pages/HomeComponents/SectionThemeDivider.jsx": [
     "/build/assets/SectionThemeDivider-mFBPkwsQ.js"
   ],
   "resources/js/Pages/HomeComponents/SeoContent.jsx": [
-    "/build/assets/SeoContent-CPWW4Mjg.js"
+    "/build/assets/SeoContent-B-FJr4ML.js"
   ],
   "resources/js/Pages/HomeComponents/StoriesSection.jsx": [
-    "/build/assets/StoriesSection-B9Xh0Bgz.js"
+    "/build/assets/StoriesSection-BgPJ2ngw.js"
   ],
   "resources/js/Pages/HomeComponents/TrustMarquee.jsx": [
     "/build/assets/TrustMarquee-CfkZIMCI.js"
   ],
   "resources/js/Pages/HomeComponents/utils.jsx": [
-    "/build/assets/utils-BjQF728w.js"
+    "/build/assets/utils-g9lzFmPQ.js"
   ],
   "resources/js/Pages/Post/Create.jsx": [
-    "/build/assets/Create-DcU2rSiE.js"
+    "/build/assets/Create-CDsxAREH.js"
   ],
   "resources/js/Pages/Post/Show.jsx": [
-    "/build/assets/Show-Bpu0SHkS.js"
+    "/build/assets/Show-Xx-9CmXH.js"
   ],
   "resources/js/Pages/Profile/Edit.jsx": [
     "/build/assets/Edit-D8tIfzQL.js"
@@ -447,7 +342,7 @@
     "/build/assets/UpdateProfileInformationForm-BPUmL4XR.js"
   ],
   "resources/js/Pages/Reviews/Index.tsx": [
-    "/build/assets/Index-B_YuWRTM.js"
+    "/build/assets/Index-CdgqL4R8.js"
   ],
   "resources/js/Pages/Reviews/components/AiSearchModal.tsx": [
     "/build/assets/AiSearchModal-CIqeFegw.js"
@@ -471,37 +366,37 @@
     "/build/assets/mockData-Bc-mBESl.js"
   ],
   "resources/js/Pages/Search/Index.jsx": [
-    "/build/assets/Index-DhwPYu1n.js"
+    "/build/assets/Index-CctqMAg7.js"
   ],
   "resources/js/Pages/Static/About.jsx": [
-    "/build/assets/About-UwVcB-R6.js"
+    "/build/assets/About-BPP8NZWY.js"
   ],
   "resources/js/Pages/Static/Contact.jsx": [
-    "/build/assets/Contact-CDC10C-V.js"
+    "/build/assets/Contact-C6NhIXBw.js"
   ],
   "resources/js/Pages/Static/CustomPage.jsx": [
-    "/build/assets/CustomPage-ktyoR9Gx.js"
+    "/build/assets/CustomPage-Cq0fMX_d.js"
   ],
   "resources/js/Pages/Static/EditorialPolicy.jsx": [
-    "/build/assets/EditorialPolicy-DOrMI5xO.js"
+    "/build/assets/EditorialPolicy-D44UhbZ5.js"
   ],
   "resources/js/Pages/Static/FactCheckingPolicy.jsx": [
-    "/build/assets/FactCheckingPolicy-BaYboBxp.js"
+    "/build/assets/FactCheckingPolicy-CFoJBqkY.js"
   ],
   "resources/js/Pages/Static/Privacy.jsx": [
-    "/build/assets/Privacy-C2JagtGH.js"
+    "/build/assets/Privacy-Dgnp86wl.js"
   ],
   "resources/js/Pages/Static/Terms.jsx": [
-    "/build/assets/Terms-CfKOQe1E.js"
+    "/build/assets/Terms-Belu5TfH.js"
   ],
   "resources/js/Pages/Story/Index.jsx": [
-    "/build/assets/Index-DgLO0G5_.js"
+    "/build/assets/Index-BaIvdsj2.js"
   ],
   "resources/js/Pages/User/Show.jsx": [
-    "/build/assets/Show-Ct4dwcVP.js"
+    "/build/assets/Show-B5pMbWE5.js"
   ],
   "resources/js/Pages/Welcome.jsx": [
-    "/build/assets/Welcome-ZfscqOtH.js"
+    "/build/assets/Welcome-DS9BFfFL.js"
   ],
   "resources/js/ssr.jsx": []
 }

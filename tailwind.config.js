@@ -14,10 +14,17 @@ export default {
         extend: {
             colors: {
                 brand: {
+                    purple: '#2e0854',
+                    'purple-dark': '#250645',
+                    'purple-deep': '#1c0333',
+                    violet: '#5b40cf',
+                    gold: '#ffc107',
+                    'gold-hover': '#f59e0b',
+                    amber: '#f59e0b',
                     orange: '#f2650b',
                     'orange-hover': '#ea580c',
-                    navy: '#082755',
-                    'navy-hover': '#0c3570',
+                    navy: '#2e0854',
+                    'navy-hover': '#3b0764',
                 },
             },
             fontFamily: {
