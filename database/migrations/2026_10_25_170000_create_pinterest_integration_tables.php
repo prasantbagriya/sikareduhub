@@ -51,7 +51,7 @@ return new class extends Migration
         if (!Schema::hasTable('pinterest_pin_shares')) {
             Schema::create('pinterest_pin_shares', function (Blueprint $table) {
                 $table->id();
-                $table->foreignId('post_id')->nullable()->constrained('posts')->nullOnDelete();
+                $table->foreignUuid('post_id')->nullable()->constrained('posts')->nullOnDelete();
                 $table->foreignId('pinterest_account_id')->nullable()->constrained('pinterest_accounts')->cascadeOnDelete();
                 $table->foreignId('pinterest_board_id')->nullable()->constrained('pinterest_boards')->nullOnDelete();
                 $table->string('pin_id')->nullable()->index();

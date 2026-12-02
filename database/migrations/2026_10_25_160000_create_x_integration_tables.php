@@ -38,7 +38,7 @@ return new class extends Migration
         if (!Schema::hasTable('x_post_shares')) {
             Schema::create('x_post_shares', function (Blueprint $table) {
                 $table->id();
-                $table->foreignId('post_id')->nullable()->constrained('posts')->nullOnDelete();
+                $table->foreignUuid('post_id')->nullable()->constrained('posts')->nullOnDelete();
                 $table->foreignId('x_account_id')->nullable()->constrained('x_accounts')->cascadeOnDelete();
                 $table->string('tweet_id')->nullable()->index();
                 $table->text('text');
